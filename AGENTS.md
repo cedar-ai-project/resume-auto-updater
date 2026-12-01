@@ -51,13 +51,20 @@ Every workflow ends with a build: `python3 scripts/build.py` (add `--preview` an
   the user for one or leave it qualitative.
 - **Structure of a bullet**: `tag` (Perf / Feature / Kernel / Bugfix / Community / AI ...) +
   `*what you led/built*` + how (technique) + measured impact + link to RFC/PR via `#gh("owner/repo#N")`.
+- **Structure**: jobs are listed compactly under 工作经历 (`experience`), and their `projects` are
+  detailed under 项目经历 (`project_experience`). Default section order follows the classic Chinese
+  tech resume: summary → highlights → education → experience → skills → project experience →
+  personal projects.
 - **Recency weighting**: the current job gets the most detail (projects, sub-bullets); each older job
   gets progressively shorter; jobs older than ~5 years collapse to one or two lines.
-- **Summary** (`summary`, top of the resume): one paragraph — current role, community roles,
-  headline contribution numbers, focus areas, way of working.
-- **Highlights strip**: 4–5 cards mixing a headline number (e.g. merged PRs) with open-source roles
-  (Maintainer / Core Contributor / Collaborator of named projects). Refresh numbers from
-  `data/github/digest.md` on every GitHub sync.
+- **Readability over density**: don't squeeze line spacing to fit more. The template's density
+  presets keep leading ≥ 0.74em; if content still overflows, trim content instead.
+- **Summary** (`summary`, top of the resume): one paragraph — current role, open-source roles
+  (Maintainer / Core Contributor / Collaborator of named projects), headline contribution numbers
+  (e.g. merged PRs), focus areas, way of working. Refresh the numbers from `data/github/digest.md`
+  on every GitHub sync.
+- **Highlights cards** (`highlights`) are supported by the template but off by default (not in
+  `layout.sections`); the summary carries those facts as text. Only enable them if the user asks.
 - **Personal projects** (`projects`): own repos worth showing, with stars (`stats: "★ N"`) fetched
   via `gh api repos/<owner>/<repo>`.
 - Update `meta.updated` to today's date and `meta.sources` with what you used.

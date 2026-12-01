@@ -29,14 +29,17 @@ Use `data/resume.zh.yaml` as the schema reference:
 - `basics`: name, `name_alt`, `headline` (role @ company | community role | focus), `contact_rows`
   (icons: phone, email, location, birthday, degree, github, linkedin, zhihu, blog, web).
 - `summary`: one-paragraph personal summary (string).
-- `highlights`: 4–5 cards `{value, label}` — headline numbers and open-source roles.
+- `highlights`: optional cards `{value, label}`; off by default (not listed in `layout.sections`).
 - `experience[]`: `org`, `team`, `role`, `start`/`end` as `"YYYY.MM"` (`end: present` for the current
-  job), optional `summary`, then either `items` or `projects[]` (`name`, `background`, `items`).
-  Fold a separate "projects" section into the job each project belongs to.
+  job), optional one-line `summary`, and `projects[]` (`name`, `background`, `items`). Every job
+  needs at least one project: the `experience` section renders each job as one compact line, the
+  `project_experience` section renders the projects in detail (titled "org / team · project").
 - `items[]`: either a plain string or `{tag, text, details[]}`.
 - `projects[]`: personal projects `{name, url, stats, text}`.
 - `skills[]`: `{label, text}`; `education[]`: `school, college, major, degree, start, end, note`.
-- `layout.sections`: render order, e.g. `[summary, highlights, experience, projects, skills, education]`.
+- `layout.sections`: render order, default
+  `[summary, education, experience, skills, project_experience, projects]`.
+  `layout.experience_notes: false` hides the one-line job summaries in the compact list.
 
 ## 3. Improve while importing
 

@@ -31,8 +31,8 @@ but refresh the highlight totals from a full-history fetch.
 
 ## 3. Analyze `data/github/digest.md`
 
-- **Totals for the highlights strip**: merged PRs (overall and in the main org), PRs reviewed,
-  RFCs authored. Note which window the numbers cover.
+- **Headline totals for the summary**: merged PRs (overall and in the main org), PRs reviewed,
+  RFCs authored. Note which window the numbers cover; ask before adding new totals to the summary.
 - **Cluster PRs into themes**, not one bullet per PR: group by feature/model/subsystem using title
   tags (`[Perf]`, `[ROCm]`, `[MM]`...) and shared keywords. One theme ≈ one bullet; strong themes
   get 2–4 sub-bullets.
@@ -47,7 +47,7 @@ but refresh the highlight totals from a full-history fetch.
 - Merge into the matching job/project in `data/resume.zh.yaml`; don't duplicate existing bullets —
   refresh their numbers instead.
 - New work goes under the current job with full detail. Link RFCs/key PRs with `#gh(...)`.
-- Update `highlights`, `meta.updated`, `meta.sources`.
+- Update the numbers in `summary` (and `highlights` if enabled), `meta.updated`, `meta.sources`.
 - If the user keeps an English resume (`data/resume.en.yaml`), ask whether to sync it too.
 
 ## 5. Build and verify
