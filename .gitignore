@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# resume-auto-updater
+fonts/
+output/preview/
+data/github/contributions.json

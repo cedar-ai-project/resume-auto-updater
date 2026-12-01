@@ -1,0 +1,190 @@
+# 申杉杉的简历（中文版，主数据源）
+# 文本字段按 Typst markup 渲染：*加粗*、#n[量化数字]、#gh("owner/repo#123")、#link("url")[文字]。
+# 编写规则见 AGENTS.md。条目加 `hidden: true` 可保留内容但不渲染。
+
+meta:
+  lang: zh
+  updated: "2026-12-01"
+  page_limit: 2
+  sources:
+    - references/my_resume_20261006.tex
+    - references/2026_h2_amd_annual_self_review_zh.md
+    - references/links.md
+    - ../profile/src/data (开源身份、个人项目)
+    - data/github/digest.md (fetched 2026-12-01)
+
+layout:
+  density: 0
+  sections: [summary, highlights, experience, projects, skills, education]
+
+basics:
+  name: 申杉杉
+  name_alt: Shanshan Shen
+  headline: 高级软件工程师 @ AMD ｜ vLLM Maintainer ｜ 大模型推理性能优化
+  photo: photo.jpg
+  contact_rows:
+    - - { icon: phone, text: "159-1088-2181", url: "tel:15910882181" }
+      - { icon: email, text: "shanshanshen333@gmail.com", url: "mailto:shanshanshen333@gmail.com" }
+      - { icon: location, text: "广东深圳" }
+      - { icon: birthday, text: "1998.09" }
+    - - { icon: github, text: "github.com/shen-shanshan", url: "https://github.com/shen-shanshan" }
+      - { icon: linkedin, text: "LinkedIn", url: "https://www.linkedin.com/in/shanshan-shen-b15278343/" }
+      - { icon: zhihu, text: "知乎", url: "https://www.zhihu.com/people/sss-53-26" }
+      - { icon: blog, text: "shen-shanshan.github.io", url: "https://shen-shanshan.github.io/" }
+    - - { icon: degree, text: "北京交通大学 · 通信工程 · 硕士" }
+
+summary: >-
+  现任 AMD ROCm 高级软件工程师（此前就职于华为昇腾），长期致力于为 GPU/NPU 构筑 vLLM 大模型推理开源软件生态。作为 *vLLM Maintainer*（Multimodal / Encoder CUDA Graph 模块 CODEOWNER）、*vLLM-Ascend Core Contributor* 和 *Inferact AMD-Kernels Maintainer*，累计在 vllm-project 合入 #n[179] 个 PR。主要聚焦：AMD Instinct GPU 上主流 LLM（尤其是 DeepSeek 系列）的性能优化、多模态推理（尤其是 ViT 执行优化）以及硬件可移植性（尤其是树外硬件插件扩展）；擅长“Trace 定位 → RFC 拆分 → A/B 验证 → 公开 Benchmark 落地”的闭环交付。
+
+highlights:
+  - { value: "179", label: "vLLM 社区合入 PR" }
+  - { value: "Maintainer", label: '#link("https://github.com/vllm-project/vllm")[vLLM]' }
+  - { value: "Core Contributor", label: '#link("https://github.com/vllm-project/vllm-ascend")[vLLM-Ascend]' }
+  - { value: "Maintainer", label: '#link("https://github.com/Inferact/amd-kernels")[AMD-Kernels] (Inferact)' }
+  - { value: "Collaborator", label: '#link("https://github.com/SemiAnalysisAI/InferenceX")[InferenceX] (SemiAnalysis)' }
+
+experience:
+  - org: AMD
+    team: ROCm
+    role: 高级软件工程师
+    start: "2026.07"
+    end: present
+    summary: 致力于为 AMD Instinct GPU 构筑高效易用的大模型推理开源软件生态
+    projects:
+      - name: vLLM on AMD Instinct 性能优化与生态建设
+        background: >-
+          面对 NVIDIA B200/B300 在推理市场的优势，基于 MI355X、ROCm 软件栈与 vLLM，优化 DeepSeek-V4/V4.1 等主流 LLM 的推理性能，提升 AMD GPU 的市场竞争力与 AMD 在开源社区的影响力。
+        items:
+          - tag: Perf
+            text: >-
+              *主导 DeepSeek-V4 在 MI355X 上的性能优化*：发起 RFC #gh("vllm-project/vllm#52911") 并协调团队 6 位同事分工；逐层对比 vLLM 与 ATOM 的 Profile Trace 定位差距，拆分为可独立合入的 PR，每个均附 A/B Benchmark 与精度验证。
+            details:
+              - >-
+                *算子融合*：集成 AITER mHC post/pre + RMSNorm、SWA q/kv RMSNorm + FP8 Group Quant 融合算子，融合段提速 #n[38.35%]，3 个 Kernel 合 1 后加速 #n[2.90×]；
+              - >-
+                *多流并行*：在 Full Graph Decode 中实现 CSA 三流、HCA 双流并行及小 Batch 发射顺序优化，CSA 层提速 #n[12.99%]、HCA 层提速 #n[7.47%]，Conc=1 吞吐提升 #n[7.22%]、TPOT 降低 #n[7.26%]；DeepSeek-V4.1-Flash 按层类型多流并行后 Conc=1 TTFT 降低 #n[32.2%]；
+              - >-
+                *MXFP4 Sparse Indexer*：引入 Paged MXFP4 Indexer 并推动其成为默认配置，TTFT 最多降低 #n[30.7%]，KV Cache 容量提升 #n[9.2%]，精度无损；
+              - >-
+                *通算重叠*：实现 DPA+ETP 场景 Prefill 计算/通信 Dual-Batch Overlap 并修复多个 DBO 正确性问题，单层提速 #n[9.25%]，Agentic 回放吞吐提升 #n[6.97%]。
+          - tag: KV Cache
+            text: >-
+              *MORI-UMBP KV Cache 卸载全链路落地*：为 DeepSeek-V4-Pro / V4.1-Flash 实现 UMBP Standalone 模式（仅存压缩 KV、SWA 有界重放重建、TP 去重、兼容 DSpark MTP）。V4-Pro AgentX 输出吞吐提升 #n[14.4%]、TTFT P90 降低 #n[31.7%]；V4.1-Flash 在 KV 超出显存时吞吐提升 #n[46%]、TTFT P90 降低 #n[79%]，#n[93%] Prompt Token 从池中恢复且精度不变；并将配置落地到 SemiAnalysis InferenceX 公开 Benchmark #gh("SemiAnalysisAI/InferenceX#5036") 与 vLLM Recipes #gh("vllm-project/recipes#1254")，实现从代码到用户可复现部署的端到端交付。
+          - tag: Kernel
+            text: >-
+              *DeepSeek-V4.1-Flash 新特性*：基于 FlyDSL 自研 Batched MXFP8 GEMM 融合输出 Kernel，单 Kernel 提速 #n[9.7%–21.4%] 且结果 Bit-exact；将 MXFP8 输入量化融合进上游 Kernel，省去 3 次独立 Launch；为 AITER MegaMoE 支持动态 EPLB，DEP8 c512 下 P90 交互速率提升 #n[5.2%–6.4%]、单卡吞吐提升 #n[4.6%]；修复 EPLB 重排门控按层求和导致重排几乎全被跳过的缺陷，离线估算端到端吞吐提升由 #n[13.9%] 增至 #n[15.7%]。
+          - tag: Infra
+            text: >-
+              *AMD-Kernels 统一接入规范*：作为 Inferact AMD-Kernels Maintainer，将 MiniMax-M3.1、DeepSeek-V4.1、Kimi-K3.1 各自重复实现的路由开关与配置收敛为模型无关的公共实现 #gh("Inferact/amd-kernels#18")，降低新模型接入成本；在 MI355 上启用 ViT CUDA Graph CI 测试。
+          - tag: Stability
+            text: >-
+              通过运行时插桩定位 DeepSeek-V4 高并发下偶发 GPU Memory Fault 的根因（AITER Paged-MQA 输出 NaN/Inf 致 Top-k 越界），先在 vLLM 侧止血、再推动 AITER 上游修复并移除临时防护；二分定位 main 分支 GSM8K 跌至 0 的精度崩溃，恢复至 #n[0.954]；修复 Step3-VL Encoder 输出覆盖问题，损坏 Embedding 由 #n[5/11] 降至 #n[0]。
+          - tag: Community
+            text: >-
+              作为 *vLLM Maintainer* 及 Multimodal / Encoder CUDA Graph 模块 *CODEOWNER*，5 个月内 Review #n[189] 个 PR，其中 AMD/ROCm 相关 #n[148] 个（覆盖 56 位作者，已合入 138 个），覆盖 DeepSeek-V4、MiniMax-M3、Kimi-K3、PD 分离、ROCm CI 等方向，保障关键 PR 快速、高质量合入，并与 Inferact 合作推动社区与 AMD 硬件后端协同演进。
+
+  - org: 华为
+    team: 昇腾计算
+    role: 软件工程师
+    start: "2024.08"
+    end: "2026.06"
+    summary: 致力于为昇腾 NPU 构筑高效易用的大模型推理开源软件生态
+    projects:
+      - name: vLLM 上游社区贡献
+        items:
+          - tag: Feature
+            text: >-
+              *主导多模态 ViT Encoder Full CUDA Graph 特性*（RFC #gh("vllm-project/vllm#38175")），提升框架对视觉输入的推理性能：
+            details:
+              - >-
+                *Qwen3-VL 视频推理*：设计 Image/Video 双模态路由，首次为 ViT CUDA Graph 支持视频输入，ViT 平均延迟降低 #n[10%–20%]、P99 延迟降低 #n[60%–80%]；
+              - >-
+                *DeepSeek-OCR*：设计 Dual-Path 独立图捕获与重放机制，支持单路径回退 Eager、无 Patch 时跳过 Local Path；无 Tiling 输入相比 Eager 平均延迟降低 #n[10%–20%]、P99 降低 #n[15%–30%]，有 Tiling 输入相比 Single-Path Graph 平均延迟再降 #n[1.64%–1.81%]；
+              - >-
+                持续维护：搭建 CI 端到端测试、完善设计文档、简化接口，并扩展至 Qwen3.5、Step3-VL 等模型。
+          - tag: Feature
+            text: >-
+              *多硬件可扩展性*：将关键组件抽象到 Platform 接口层，系统性消除 CUDA 硬编码，为 CustomOp 多硬件分发奠定基础；将 ConvLayer、MMEncoderAttention、ApplyRotaryEmb 抽象为 CustomOp 并支持对象级启用，使 ViT 与 LLM 主干可使用不同算子后端；支持树外 Linear Method 注册。
+          - tag: Feature
+            text: >-
+              *Structured Output 维护*：将 XGrammar 相关逻辑从推理热路径抽离至 Structured Output 工具层并供多硬件后端复用；修复 XGrammar 编译器对象在 EngineCore 退出时的 nanobind 资源泄漏。
+      - name: vLLM-Ascend 昇腾硬件插件
+        background: >-
+          vLLM-Ascend 是华为官方维护的昇腾 NPU vLLM 硬件插件，是昇腾上层生态首推的大模型推理引擎之一。
+        items:
+          - tag: Core
+            text: >-
+              参与 vLLM 硬件插件化机制的设计与实现（RFC #gh("vllm-project/vllm#11162")），推动在 vllm-project 组织下创建 vLLM-Ascend 项目；为其实现 V1 Engine 支持，并主导 V0 架构代码的清理与 Attention 模块重构。
+          - tag: Feature
+            text: >-
+              *负责多模态模块整体设计与看护*（RFC #gh("vllm-project/vllm-ascend#3508")）：
+            details:
+              - >-
+                *架构*：通过 CustomOp 注册昇腾算子并移除全部 VL 模型文件（RFC #gh("vllm-project/vllm-ascend#4084")），降低维护成本，其中 Qwen2.5-VL 迁移后 TTFT 降低 #n[24.76%]；
+              - >-
+                *性能*：优化 FlashAttention 输入形状、用 BatchMatMulV2 加速卷积（#n[2.7×]）、Cos/Sin Cache、CPU 侧 seq_lens 缓存等，整体 TTFT 降低 #n[19.66%]、TPOT 降低 #n[9.69%]、吞吐提升 #n[4.64%]（RFC #gh("vllm-project/vllm-ascend#6071")）；
+              - >-
+                *显存*：校准推理引擎 Profiling 结果、优化 CANN 显存管理配置，解决多模态推理显存持续增长与偶发 OOM 问题（RFC #gh("vllm-project/vllm-ascend#6073")）。
+          - tag: Feature
+            text: >-
+              负责 Structured Output 在昇腾上的适配与维护（RFC #gh("vllm-project/vllm-ascend#177")），支持 XGrammar、Outlines 等后端输出 JSON 等格式化文本。
+          - tag: Community
+            text: >-
+              处理 #n[70+] Issue，贡献 #n[30+] Bugfix PR 与 #n[10+] 社区文档，参与 PR Review、版本 Release 与用户体验优化。
+
+  - org: 华为
+    team: 集团 IT
+    role: 软件工程师
+    start: "2023.07"
+    end: "2024.08"
+    items:
+      - >-
+        *MetaERP 国产化替代项目*：作为 PSI BI 模块核心 Java 后端开发，参与亿级数据集成入湖、查询搜索等需求的设计与开发，主导多次生产变更与版本发布，保障项目平稳运行。
+
+projects:
+  - name: vllm-dev-skills
+    url: https://github.com/shen-shanshan/vllm-dev-skills
+    stats: "★ 36"
+    text: >-
+      覆盖 vLLM 开发全流程的 Claude Code Skill 合集（#n[18] 个 Skill：ROCm 开发、PR Review、vLLM/ATOM Trace 对比、InferenceX Benchmark 本地复现等），是 RFC #gh("vllm-project/vllm#52911") 差距分析与日常大量 Review 的工具基础。
+  - name: vllm-maintainer-shepherd-dashboard
+    url: https://github.com/shen-shanshan/vllm-maintainer-shepherd-dashboard
+    text: >-
+      帮助 vLLM Maintainer 高效跟进 PR、Review、CI 与社区贡献的看板。
+  - name: cs-self-learning
+    url: https://github.com/shen-shanshan/cs-self-learning
+    stats: "★ 101"
+    text: >-
+      计算机科学自学笔记、代码与资料归档；并在#link("https://www.zhihu.com/people/sss-53-26")[知乎]与#link("https://shen-shanshan.github.io/")[个人博客]持续输出 vLLM 技术文章。
+
+skills:
+  - label: 推理技术
+    text: >-
+      熟悉 Prefill/Decode、KV Cache、PagedAttention、Continuous Batching、TP/DP/EP/CP 等大模型推理原理；熟悉 CUDA Graph、算子融合、多流 Overlap、DBO 通算重叠、FP8/MXFP4 量化、EPLB、KV Cache 卸载等优化手段。
+  - label: 框架硬件
+    text: >-
+      长期深度参与 vLLM 开发与维护；熟悉 AMD ROCm / AITER / FlyDSL / MORI 与昇腾 CANN 软件栈，具备 Profile Trace 分析与 Kernel 级性能调优经验。
+  - label: 开源协作
+    text: >-
+      熟悉 GitHub 开源社区贡献与治理方式，从零到一参与开源项目孵化、演进与社区维护，长期与 vLLM 核心成员及全球开发者协作。
+  - label: 工具 & AI
+    text: >-
+      熟练使用 Linux、Git、Docker、Markdown；熟练使用 Claude Code、Cursor 等 Agent 工具，擅长将工作流沉淀为 Agent Skill 与 AI 高效协同。
+  - label: 英语能力
+    text: >-
+      雅思 #n[6.5]，可熟练阅读、撰写英文技术文档，并用英语与各国同事开会、在开源社区中交流。
+
+education:
+  - school: 北京交通大学
+    college: 电子信息工程学院
+    major: 通信工程
+    degree: 硕士
+    start: "2021.09"
+    end: "2023.06"
+    note: 研究方向：无线通信 NAS 层安全
+  - school: 北京交通大学
+    college: 电子信息工程学院
+    major: 通信工程
+    degree: 本科
+    start: "2016.09"
+    end: "2020.06"

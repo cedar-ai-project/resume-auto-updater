@@ -1,0 +1,107 @@
+# Resume Auto Updater
+
+[English](README.md) | 简体中文
+
+一个 **AI 驱动、Agent 原生** 的简历自动更新工具，面向计算机行业从业者，尤其是围绕开源社区开展工作的程序员。
+让编程 Agent（Claude Code、Codex、Cursor 等）把你已合入的 PR、代码 Review、工作汇报和旧简历整理成一份
+带量化数据的最新简历，并渲染成精美的 PDF，篇幅始终保持在 **2 页以内**。
+
+## 功能
+
+- **GitHub 同步**：通过 GitHub CLI 拉取你所有已合入的 PR、PR Review 和 RFC Issue，从 PR 描述中提取
+  Benchmark 数据，总结为可量化的工作成果。
+- **汇报 → 简历**：把周报、月报或年度自评发给 AI，自动改写为面向招聘方、带量化影响的简历条目。
+- **导入旧简历**：支持 LaTeX / PDF / Word / Markdown，转换为结构化 YAML，之后可直接基于本项目模板持续迭代。
+- **自动控制在 2 页内**：构建时先尝试更紧凑的排版；仍超长时，Agent 会精简较早的经历，并在隐藏低价值条目前
+  先征求你的确认（内容不会被删除）。
+- **默认生成中文版**，明确要求时生成英文版。
+- **基于 [Typst](https://typst.app/) 生成 PDF**：毫秒级编译、中文排版效果好、单个二进制即可运行。
+
+## 快速开始
+
+```bash
+# 1. 安装 Typst 和字体（Noto Sans SC、Font Awesome）到 ./fonts
+bash scripts/setup.sh
+
+# 2. 安装并登录 GitHub CLI（GitHub 同步需要）
+#    https://cli.github.com/
+gh auth login
+
+# 3. 由 data/resume.zh.yaml 生成简历 -> output/resume_zh_<日期>.pdf
+python3 scripts/build.py --preview
+```
+
+依赖：Python 3.9+ 及 PyYAML、`curl`、`unzip`；GitHub 同步需要 `gh`。
+
+## 配合 Agent 使用
+
+在编程 Agent 中打开本项目，直接用自然语言提需求即可。Agent 会遵循 [`AGENTS.md`](AGENTS.md) 和
+[`skills/`](skills/) 中的操作手册：
+
+| 你可以这样说 | 会发生什么 |
+|---|---|
+| “拉取我 GitHub 上的 PR 和 Review，更新我的简历” | `scripts/fetch_github.py` → 分析 → 更新 YAML → 生成 PDF |
+| “这是我的月报，帮我整理到简历里” | 汇报保存到 `data/inputs/` → 合并为简历条目 → 生成 PDF |
+| “根据我的旧简历 `old.pdf` 生成一份新简历” | 旧简历解析为 `data/resume.zh.yaml` → 生成 PDF |
+| “生成英文版简历” | 翻译出 `data/resume.en.yaml` → `build.py --lang en` |
+
+## 安装 Skills
+
+[`skills/`](skills/) 中的操作手册是标准的 Agent Skills（`SKILL.md`），可以通过
+[`skills`](https://github.com/vercel-labs/skills) CLI 安装到 Claude Code、Codex、Cursor 等 Agent 中：
+
+```bash
+# 安装本项目的全部 skill（交互式选择 Agent 和安装范围）
+npx skills add cedar-ai-project/resume-auto-updater
+
+# 为 Claude Code 全局安装，跳过确认
+npx skills add cedar-ai-project/resume-auto-updater -a claude-code -g -y
+
+# 只安装某一个 skill
+npx skills add cedar-ai-project/resume-auto-updater --skill resume-github-sync
+```
+
+| Skill | 作用 |
+|---|---|
+| `resume-github-sync` | 从 GitHub 拉取已合入的 PR / Review / RFC，总结为可量化的工作成果 |
+| `resume-from-report` | 把周报、月报和年度自评整理为简历条目 |
+| `resume-import` | 把旧简历（LaTeX / PDF / Word / Markdown）转换为本项目的 YAML |
+| `resume-build` | 渲染 PDF、控制在 2 页内、按需生成英文版 |
+
+这些 skill 依赖本仓库中的脚本，因此需要本地有一份仓库：在仓库外调用时，Agent 会询问仓库位置或自动克隆。
+在本仓库内使用 Claude Code 时无需安装，skill 会被自动识别（`.claude/skills` 链接到 `skills/`）。
+
+## 脚本
+
+| 命令 | 作用 |
+|---|---|
+| `bash scripts/setup.sh` | 安装 Typst 和字体（可重复执行） |
+| `python3 scripts/fetch_github.py [--since YYYY-MM-DD] [--user LOGIN]` | 拉取贡献数据到 `data/github/`（`digest.md` + `contributions.json`） |
+| `python3 scripts/build.py [--lang en] [--preview] [--max-pages N] [--density 0-6]` | 渲染 PDF 并自动适配页数；内容仍需精简时退出码为 2 |
+
+## 项目结构
+
+```
+data/resume.zh.yaml     你的简历（主数据源）；英文版为 resume.en.yaml
+data/photo.jpg          个人照片
+data/inputs/            汇报、旧简历、备注等素材
+data/github/            拉取的 GitHub 数据
+template/resume.typ     Typst 模板
+scripts/                安装、GitHub 拉取、构建脚本
+output/                 生成的 PDF（output/preview/ 下为 PNG 预览）
+skills/                 Agent Skills（.claude/skills -> skills）
+```
+
+## 简历数据格式
+
+简历是一个 YAML 文件（参考 [`data/resume.zh.yaml`](data/resume.zh.yaml)）。文本字段支持 Typst 标记：
+`*加粗*`、`#n[+14.4%]` 高亮量化数字、`#gh("owner/repo#123")` 链接 PR/Issue、`#link("url")[文字]`。
+给任意条目加上 `hidden: true` 即可保留数据但不渲染。转义规则见 [`AGENTS.md`](AGENTS.md)。
+
+## 路线图
+
+见 [`TODO.md`](TODO.md)。下一步：多主题切换（配色、样式等）。
+
+## 许可证
+
+[Apache-2.0](LICENSE)

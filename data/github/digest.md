@@ -1,0 +1,652 @@
+# GitHub contributions digest: @shen-shanshan
+
+- Window: 2021-07-26 .. 2026-12-01  (generated 2026-12-01T11:30:58)
+- Full data (PR bodies etc.): `contributions.json` next to this file
+
+## Stats
+
+- Merged PRs: **195** (+33857 / -24040 lines)
+- By org: vllm-project 179, cosdt 7, 2noise 2, Inferact 2, ggml-org 1, Ascend 1, ray-project 1, SemiAnalysisAI 1, opensourceways 1
+- By repo: vllm-project/vllm-ascend 111, vllm-project/vllm 67, cosdt/vllm-ascend 7, 2noise/ChatTTS 2, Inferact/amd-kernels 2, ggml-org/llama.cpp 1, Ascend/docs 1, ray-project/ray 1, vllm-project/recipes 1, SemiAnalysisAI/InferenceX 1, opensourceways/agent-skills 1
+- By year: 2024: 5, 2025: 126, 2026: 64
+- Title tags: [Doc] 39, [Bugfix] 38, [MM] 33, [Misc] 28, [ROCm] 22, [Perf] 21, [V1] 14, [V0 Deprecation] 12, [Structured Output] 11, [0.7.3] 9, [Refactor] 8, [CustomOp] 7, [Model] 7, [CG] 7, [ModelRunner] 6, [CI] 4, [Platform] 4, [Tool] 4, [DSv4.1] 3, [Patch] 2, [v0.9.1] 2, [0.9.1] 2, [Spec Decode] 2, [Core] 2, [AMD] 2
+- PRs reviewed (others' PRs): **226** (195 merged, 106 distinct authors); 319 review submissions (COMMENTED 126, APPROVED 184, CHANGES_REQUESTED 9); 184 inline comments
+- Reviews by repo: vllm-project/vllm 206, vllm-project/vllm-ascend 14, vllm-project/recipes 6
+- Issues authored: 33 (RFC-titled: 9)
+
+## Issues / RFCs authored
+
+- 2026-08-19 vllm-project/vllm#52911 [OPEN] [RFC]: DeepSeek-V4 Performance Optimization on ROCm (Phase Two)
+- 2026-08-11 shen-shanshan/vllm#1 [OPEN] [ROCm/gfx942][DeepSeek V4] TP4 decode GPU memory access fault when sequences cross 2048 tokens
+- 2026-04-14 vllm-project/vllm#39766 [CLOSED] [RFC]: Support Mooncake Based ECConnector for EPD
+- 2026-03-26 vllm-project/vllm#38175 [OPEN] [RFC]: Support ViT Full CUDA Graph (Tracker)
+- 2026-02-09 vllm-project/vllm#34112 [CLOSED] [Usage]: vllm bench serve get stuck when enable `--mm-encoder-tp-mode data`
+- 2026-01-21 vllm-project/vllm-ascend#6073 [CLOSED] [RFC]: Optimize Qwen3-VL & Qwen3-Omni Inference Stability
+- 2026-01-21 vllm-project/vllm-ascend#6071 [CLOSED] [RFC]: Optimize Qwen3-VL & Qwen3-Omni Inference Performance
+- 2026-01-07 KinglittleQ/KinglittleQ#166 [CLOSED] Put-6-2
+- 2025-11-14 vllm-project/vllm-ascend#4204 [CLOSED] [Bug]: `copy_between_host_and_device_opapi` error when enable `VLLM_ASCEND_ENABLE_FLASHCOMM1=1`
+- 2025-11-10 vllm-project/vllm-ascend#4084 [CLOSED] [RFC]: Remove VL Modeling Files
+- 2025-10-30 vllm-project/vllm-ascend#3891 [CLOSED] [Bug]: Run Qwen3-VL-30B-A3B-Instruct failed. `moe_comm_method` is None: 'NoneType' object has no attribute 'prepare'
+- 2025-10-29 vllm-project/vllm-ascend#3851 [CLOSED] [Bug]: Run Qwen3-VL-8B-Instruct failed, No module named 'vllm.utils.torch_utils'
+- 2025-10-16 vllm-project/vllm-ascend#3508 [CLOSED] [RFC]: Multi-Modal Tasks
+- 2025-09-05 vllm-project/vllm-ascend#2767 [CLOSED] [Bug]: GLM-4.5 Accuracy Issue with DP+EP
+- 2025-08-29 vllm-project/vllm-ascend#2629 [CLOSED] [Bug]: Failed with inferencing Qwen3 MoE due to `Alloc sq cq fail` issue
+- 2025-08-18 vllm-project/vllm-ascend#2410 [CLOSED] [v0.9.1rc3] FAQ / Feedback | 问题/反馈
+- 2025-08-15 vllm-project/vllm-ascend#2396 [CLOSED] [Release]: Release checklist for `v0.9.1rc3`
+- 2025-08-08 vllm-project/vllm-ascend#2273 [CLOSED] [RFC]: Refactor torchair in vllm-ascend
+- 2025-07-25 anuraghazra/github-readme-stats#4346 [CLOSED] Set `&hide=Jupyter` in `top-langs` didn't work.
+- 2025-07-03 vllm-project/vllm-ascend#1608 [OPEN] vLLM Ascend Model Support Priority
+- 2025-06-23 vllm-project/vllm#19977 [CLOSED] [Bug]: OpenAI-compatible server doesn't support audio inputs
+- 2025-06-04 vllm-project/vllm-ascend#1059 [CLOSED] [Bug][CI Failure]: AttributeError: `ParallelConfig` object has no attribute `expert_parallel_size`
+- 2025-06-04 vllm-project/vllm-ascend#1058 [CLOSED] [Bug][CI Failure]: TypeError: `InputBatch.__init__()` got an unexpected keyword argument `block_size`
+- 2025-05-12 vllm-project/vllm-ascend#815 [CLOSED] [Performance]: vllm-ascend + mindie-turbo Performance Optimization
+- 2025-04-27 vllm-project/vllm-ascend#670 [CLOSED] [Bug]: RuntimeError: call aclnnMatmul failed. The k-axis of the two inputs are different.
+- 2025-04-22 vllm-project/vllm#16951 [CLOSED] [Bug]: leaked instance 0xfffc8c22b108 of type "xgrammar.xgrammar_bindings.GrammarCompiler"
+- 2025-04-21 mlc-ai/xgrammar#304 [CLOSED] [Bug] leaked instance 0xfffc8c22b108 of type "xgrammar.xgrammar_bindings.GrammarCompiler"
+- 2025-03-29 vllm-project/vllm-ascend#431 [CLOSED] [Bug]: logger.info() is invalid.
+- 2025-03-27 vllm-project/vllm-ascend#414 [CLOSED] [Guide] V1 Engine
+- 2025-02-27 vllm-project/vllm#13953 [CLOSED] [Feature]: Add Jump-Forward support for Guided Decoding
+- 2025-02-26 vllm-project/vllm-ascend#177 [CLOSED] [Feature]: Add Support for Guided Decoding (Structured Output)
+- 2025-02-25 modelscope/modelscope#1240 [CLOSED] ImportError: cannot import name '_try_login' from 'modelscope.utils.hf_util'
+- 2024-10-09 2noise/ChatTTS#776 [CLOSED] [RFC] Add Support for Ascend NPU Backend
+
+## Merged PRs (newest first)
+
+- 2026-12-01 Inferact/amd-kernels#18 (+7873/-2790) [Refactor] One op-entry convention for every kernel family
+    - > otherwise was measured faster (`Rows`); the op itself still runs there (tests, benchmarks).
+    - > workspace / runner builder. The MXFP8 ones take the checkpoint layout (per-row or 32 x 32 block scales) and use
+    - > MI355X, vLLM ROCm nightly image (FlyDSL 0.5.0, AITER 0.1.29.post1):
+- 2026-11-29 vllm-project/vllm#70258 (+349/-19) [ROCm][Perf][DSv4.1] Support dynamic EPLB with AITER MegaMoE
+    - > - AgentX DEP8 at concurrency 512: p90 interactivity +5.2% (R=0) / +6.4% (R=8), per-GPU throughput +4.6% / +2.0% over EPLB off.
+    - > **E2E** on 8×MI355X, DeepSeek-V4.1-Flash DEP8 with the stock MegaMoE config of SemiAnalysisAI/InferenceX#5056, sync `torch_nccl` EPLB:
+    - > Config | GSM8K strict (8-shot, 1319) | AgentX c512: per-GPU tput (tok/s) | p90 interactivity (tok/s/user) | TPOT p50 (ms) | Rearrangements moved / skipped
+    - > EPLB, R=0 | 0.9363 | 223,572 (+4.6%) | 30.97 (+5.2%) | 15.63 | 4 / 6
+- 2026-11-29 vllm-project/vllm#70343 (+158/-34) [ROCm][Bugfix] Gate EPLB rearrangement on per-layer rank load imbalance
+    - > - The gate now lets through rearrangements that fix per-layer imbalance, and still skips those with less than 5% gain.
+    - > - DeepSeek-V4.1-Flash DEP8 offline replay: estimated end-to-end throughput +15.7% vs +13.9% with the current gate (R=8).
+    - > **E2E** (8×MI355X, Qwen3-30B-A3B, DP8+EP, sync EPLB, `window_size=step_interval=200`, GSM8K 5-shot at 256 concurrency as the load). Two runs per gate, in opposite order; both runs gave the same decisions.
+    - > **Offline simulation** (DeepSeek-V4.1-Flash, MI355X DEP8, AgentX c512, R=8) based on https://github.com/vllm-project/vllm/pull/70258:
+- 2026-11-24 vllm-project/vllm#63002 (+271/-12) [ROCm][UMBP] Support UMBP standalone mode for DeepSeek-V4-Pro
+    - > - GSM8K accuracy is unchanged with UMBP (DP8 + DSpark), and AgentX output throughput is +14.4%.
+    - > **Unit tests** (MI355X, ROCm; the UMBP suites mock the MORI client): all pass.
+    - > - Setup: DeepSeek-V4-Pro-0813 on 8x MI355X, MORI `v1.2.3.post1` with `BUILD_UMBP=ON`.
+    - > - Recipe: InferenceX `dsv4/vllm/mi355x-fp4-mtp/agentic.yaml` + `override_dep8_c128`. The UMBP run differs only by `--kv-transfer-config`.
+- 2026-11-20 Inferact/amd-kernels#7 (+1171/-0) [Kernel][DSv4.1] Add batched MXFP8 GEMM with fused MXFP8 output on MI355X
+    - > ### Kernel (one MI355X, graph replay, 8 groups, µs per call)
+    - > 1 | 8.35 | 6.56 | −21.4%
+    - > 128 | 14.19 | 12.04 | −15.2%
+    - > 1024 | 40.39 | 35.45 | −12.2%
+- 2026-11-18 SemiAnalysisAI/InferenceX#5036 (+130/-0) [AMD][AgentX] DeepSeek-V4.1-Flash MI355X vLLM: add DP2 concurrency 128-384, with UMBP KV offloading at 256 and 384 / [AMD][AgentX] DeepSeek-V4.1-Flash MI355X vLLM：新增 DP2 并发 128–384 点，256、384 启用 UMBP KV offloading
+    - > Total throughput per GPU (tok/s) | 193,099 → 183,984 (−4.7%) | 250,435 → 275,836 (**+10.1%**) | 143,888 → 291,619 (**+103%**) | 46,641 → 287,025 (**+515%**)
+    - > TTFT p50 / p90 (s) | 0.87 / 2.32 → 0.88 / 2.62 | 1.60 / 5.12 → 1.45 / 4.10 | 7.36 / 264.9 → 2.41 / 7.92 | 66.1 / 387.3 → 21.9 / 58.7
+    - > TPOT mean (ms) | 24.8 → 26.6 | 50.0 → 43.6 | 102.7 → 69.1 | 144.9 → 87.5
+    - > Prompt tokens from GPU prefix cache (B0 / S1) | 90.0% / 89.4% | 87.4% / 88.1% | 73.0% / 64.6% | 27.8% / 21.7%
+- 2026-11-18 vllm-project/vllm#67906 (+538/-12) [ROCm][Perf][DSv4.1] Fuse the MXFP8 input quant of fused_wqa_wkv and the shared expert into their producers
+    - > - On 2x MI355X DEP2, the forward step is 0.23-0.38% faster for 8k / 16k-token prefill and 768-token decode steps.
+    - > **Unit test (MI355X)**: both producers are bit-identical to the unfused path (22 passed).
+    - > prefill-16k: 1 × 16384-token prefill | 393.36 ms | 392.46 ms | −0.23%
+    - > prefill-8k: 1 × 8192-token prefill | 214.41 ms | 213.62 ms | −0.37%
+- 2026-11-13 vllm-project/vllm#67378 (+84/-1) [ROCm][Docs] Add DeepSeek-V4.1-Flash MI355X DP2 AgentX preset with UMBP KV offload
+    - > - The recipes site renders the configuration InferenceX #5036 benchmarks on MI355X:
+    - > - Local MI355X AgentX replays (agentx-fast, 1200 s, single runs) of this configuration on the default `fp8_ds_mla` KV and an earlier nightly, against the same configuration without offloading:
+    - > 128 (served without offload) | 193,099 → 183,984 (−4.7%) | 0.46%
+    - > 256 | 250,435 → 275,836 (+10.1%) | 0.67%
+- 2026-11-13 vllm-project/recipes#1254 (+49/-3) Add UMBP (MORI) KV offload option for AMD
+    - > The first recipe to use it is DeepSeek-V4.1-Flash on MI355X (vllm-project/vllm#XXXXX). That PR's check renders against this repo's `main`, so **this PR needs to merge first**.
+    - > - The server command was run locally on MI355X: it binds both sockets under `/dev/shm/umbp/`, and it rebinds over stale socket files left by an earlier server.
+- 2026-11-10 vllm-project/vllm#64715 (+433/-28) [ROCm][UMBP] Support UMBP standalone mode for DeepSeek-V4.1-Flash
+    - > - On MI355X, DeepSeek-V4.1-Flash runs the InferenceX agentic recipe with standalone UMBP (DSpark MTP, monokernel, mxfp4 indexer). Prefixes evicted from the GPU prefix cache are restored from the pool.
+    - > - GSM8K accuracy is unchanged, even with 93% of prompt tokens restored from the pool.
+    - > - On AgentX, the gain grows with how far the working set exceeds GPU KV: +46% throughput when it does not fit (TP2 c192), +3.8% when it barely fits (DP2 c256). UMBP adds no overhead when everything fits (TP2 c128).
+    - > UMBP pass 2 | 0.9295 ± 0.0071 | 0.9287 ± 0.0071 | 3.44 | **92.7%**
+- 2026-11-08 vllm-project/vllm#65351 (+94/-22) [Multimodal][Bugfix] Fix Step3-VL encoder output aliasing and guard shared CUDA graph capture buffers
+- 2026-11-06 vllm-project/vllm#66044 (+10/-5) [Doc][Bugfix] Fix strict docs build broken by unresolved autorefs
+- 2026-10-26 vllm-project/vllm#63669 (+39/-2) [ROCm][Perf] Make MXFP4 the default indexer K cache dtype for DeepSeek-V4
+    - > - lower TTFT (up to -30.7%) and TPOT;
+    - > - +9.2% KV cache capacity (68 B vs 132 B per compressed token);
+    - > Conc | Indexer | Output token throughput (tok/s) | Change | Mean TTFT (ms) | Change | Mean TPOT (ms) | Change
+    - > 1 | MXFP4 (new default) | 156.34 | 7.09% ↑ | 413.91 | 30.70% ↓ | 5.96 | 4.49% ↓
+- 2026-10-23 vllm-project/vllm#60834 (+653/-106) [ROCm][Perf] Apply opt-in paged MXFP4 sparse indexer dense path for DeepSeek-V4
+    - > Conc | Version | Output token throughput (tok/s) | Change | Mean TTFT (ms) | Change | Mean TPOT (ms) | Change
+    - > 1 | This PR (MXFP4 Indexer) | 156.34 | 7.09% ↑ | 413.91 | 30.70% ↓ | 5.96 | 4.49% ↓
+    - > 4 | This PR (MXFP4 Indexer) | 466.92 | 2.64% ↑ | 437.29 | 13.25% ↓ | 7.95 | 0.87% ↓
+    - > 16 | This PR (MXFP4 Indexer) | 1030.30 | 0.92% ↑ | 681.89 | 8.46% ↓ | 14.46 | 0.34% ↓
+- 2026-10-15 vllm-project/vllm#57773 (+319/-28) [ROCm][Perf] Enable DPA+ETP prefill compute/comm dual-batch-overlap for DeepSeek-V4
+    - > This PR (DBO enabled, **9.25%** faster per layer):
+    - > Concurrency | Version | Mean TTFT (ms) | Change | P99 TTFT (ms) | Change
+    - > This PR (DBO enabled) | 1000.28 | 8.41% ↑ | 1000.28 | 8.41% ↑
+    - > This PR (DBO enabled) | 1016.20 | 1.10% ↑ | 1289.38 | 5.65% ↑
+- 2026-10-14 vllm-project/vllm#61378 (+14/-0) [ROCm][Perf] Enqueue the default chain first in CSA/HCA at small batch sizes for DeepSeek-V4
+    - > The tests ran with MTP and `num_speculative_tokens=2`, so each decode step runs `3 × conc` tokens. With MTP, capture sizes are rounded to multiples of 3, and both 96 and 144 are capture sizes.
+    - > Conc | Tokens / step | TPOT vs. main | Throughput vs. main
+    - > 1 | 3 | -7.26% | +7.22%
+    - > 4 | 12 | -1.26% | +2.99%
+- 2026-10-08 vllm-project/vllm#60519 (+43/-53) [Doc] Update ViT CUDA graph design doc
+- 2026-09-28 vllm-project/vllm#58983 (+40/-37) [ROCm][Refactor] Move DeepSeek-V4/V4.1 multi-stream overlap gate to ROCm platform
+- 2026-09-27 vllm-project/vllm#57407 (+496/-20) [ROCm][Perf] Enable layer-aware CSA2 multi-stream overlap for DeepSeek-V4.1-Flash
+    - > After (**20.76%** faster than the old pattern):
+    - > After (**11.90%** faster than the old pattern):
+    - > Conc | Version | Output token throughput (tok/s) | Change | Mean TTFT (ms) | Change | Mean TPOT (ms) | Change
+    - > 1 | this PR | 117.28 | 2.45% ↑ | 266.06 | 32.23% ↓ | 8.25 | 0.84% ↓
+- 2026-09-22 vllm-project/vllm#57919 (+43/-5) [ROCm][Bugfix] Explicitly reject FSE=1 with DPA+ETP deployment for DeepSeek-V4
+- 2026-09-17 vllm-project/vllm#56853 (+35/-9) [ROCm][Perf] Enable HCA dual-stream overlap for DeepSeek-V4
+    - > After (**7.47%** faster for HCA layer):
+    - > Conc | Version | Output token throughput (tok/s) | Change | Mean TTFT (ms) | Change | Mean TPOT (ms) | Change
+    - > 1 | This PR | 72.00 | 3.43% ↑ | 365.36 | 15.01% ↓ | 13.51 | 2.95% ↓
+    - > 4 | This PR | 236.13 | 2.68% ↑ | 445.49 | 1.92% ↓ | 16.07 | 2.61% ↓
+- 2026-09-16 vllm-project/vllm#57132 (+34/-402) [ROCm][Bugfix] Revert #56433 + #51692 to fix accuracy breakdown for DeepSeek-V4
+- 2026-09-14 vllm-project/vllm#51794 (+214/-25) [ROCm][Perf] Enable CSA multi-stream overlap for DeepSeek-V4
+    - > After (**12.99%** faster for CSA layer):
+    - > Conc | Version | Output token throughput (tok/s) | Change vs. Main | Mean TTFT (ms) | Change vs. Main | Mean TPOT (ms) | Change vs. Main
+    - > 1 | This PR | 69.34 | 4.59% ↑ | 369.48 | 16.39% ↓ | 14.04 | 3.97% ↓
+    - > 4 | This PR | 227.58 | 3.82% ↑ | 448.85 | 2.46% ↓ | 16.69 | 3.69% ↓
+- 2026-09-11 vllm-project/vllm#56429 (+0/-12) Revert "[Rocm][Kimi-k3] Fix pipeline_parallel support for the kimik3 DCP mode  (#53664)"
+- 2026-09-08 vllm-project/vllm#55808 (+0/-63) [ROCm][Perf] Remove AITER paged-MQA outputs guard for DeepSeek-V4
+    - > Concurrency | Version | Output token throughput (tok/s) | Change | Mean TTFT (ms) | Change | Mean TPOT (ms) | Change
+    - > This PR | 62.03 | 0.02% ↓ | 471.35 | 16.14% ↑ | 15.63 | 0.45% ↓
+    - > This PR | 202.94 | 0.30% ↑ | 507.68 | 1.90% ↑ | 18.70 | 0.37% ↓
+    - > This PR | 567.07 | 1.14% ↑ | 793.03 | 1.63% ↓ | 26.47 | 1.16% ↓
+- 2026-08-27 vllm-project/vllm#53540 (+333/-12) [ROCm][Perf] Fuse SWA q/kv RMSNorm and q FP8 group quant for DeepSeek-V4
+    - > **After fusing** (4µs 919ns, **2.90x** faster):
+    - > > The tests below are executed on AMD MI350X GPU, so the performance could be slightly lower than the MI355X baseline, so I verified this PR with an A/B test compared with vLLM `main` on the same machine.
+    - > Concurrency | Version | Output token throughput (tok/s) | Change | Mean TTFT (ms) | Change | Mean TPOT (ms) | Change
+    - > 1 | This PR | 56.70 | 0.73% ↑ | 462.05 | 10.29% ↑ | 17.16 | 0.98% ↓
+- 2026-08-20 vllm-project/vllm#52737 (+272/-10) [ROCm][Perf] Fuse DeepSeek-V4 mHC post/pre and RMSNorm with AITER
+    - > After fuse (**38.35%** faster):
+    - > --percentile-metrics ttft,tpot,itl,e2el \
+    - > > The tests below are executed on AMD MI350X GPU, so the performance could be slightly lower than the MI355X baseline, so I verified this PR with an A/B test compared with vLLM `main` on the same machine.
+    - > Concurrency | Version | Output token throughput (tok/s) | Change | Mean TTFT (ms) | Change | Mean TPOT (ms) | Change
+- 2026-08-17 vllm-project/vllm#52256 (+71/-30) [ROCm][CI] Enable ViT CUDA graph tests on AMD gfx950 GPUs
+    - > Enable ViT encoder CUDA graph (encoder CG) test coverage on AMD MI350X/MI355X (gfx950) and document the tested hardware in the design doc.
+    - > On MI350X/MI355X (gfx950) hardware:
+- 2026-08-01 vllm-project/vllm#50655 (+6/-3) Add @shen-shanshan to CODEOWNERS
+- 2026-07-28 vllm-project/vllm#49714 (+65/-0) [ROCm][Bugfix] Sanitize AITER paged-MQA logits before sparse top-k for DeepSeek-V4
+    - > Both results exceed the required 94% threshold.
+    - > ================ 1 passed, 14 warnings in 1.20s ================ccccc
+- 2026-07-04 vllm-project/vllm#47536 (+64/-55) [ROCm][Bugfix] Use VllmRunner for `voxtral_realtime` tests to avoid OOM on AMD GPU
+    - > 1. `engine_core.shutdown()` with extended 60s timeout on ROCm
+- 2026-06-28 vllm-project/vllm#46034 (+87/-125) [Bugfix][MM][CG] Enable dual-path ViT CUDA graph for Step3-VL
+    - > Mean Latency:
+    - > (448, 448) | ❌ | 109.31ms | 103.54ms (5.28% ↓)
+    - > (1024, 448) | ✅ | RuntimeError | 221.26ms
+    - > P99 Latency:
+- 2026-06-16 vllm-project/vllm#43586 (+809/-69) [MM][Perf][CG] Support dual-path ViT full CUDA graph for DeepSeek-OCR
+    - > Input Size | Tiled | Mean Latency | P99 Latency
+    - > (224, 224) | ❌ | -12.76% (20.22ms -> 17.64ms) ↓ | -15.49% (22.59ms -> 19.09ms) ↓
+    - > (448, 448) | ❌ | -17.10% (21.34ms -> 17.69ms) ↓ | -29.15% (28.47ms -> 20.17ms) ↓
+    - > (896, 896) | ✅ | -2.95% (42.08ms -> 40.84ms) ↓ | -6.60% (44.07ms -> 41.16ms) ↓
+- 2026-06-08 vllm-project/vllm#44484 (+2/-8) [MM][CG] Simplify ViT CUDA graph interfaces
+- 2026-06-03 vllm-project/vllm#44388 (+12/-16) [Doc] Update ViT CUDA graph interfaces
+- 2026-05-19 vllm-project/vllm#43046 (+6/-14) [Misc][MM] Remove redundant code in CLIPAttention
+- 2026-05-13 vllm-project/vllm#42151 (+112/-5) [MM][Perf][CG] Support ViT full CUDA graph for Qwen3.5
+- 2026-05-08 vllm-project/vllm-ascend#8899 (+366/-251) [Misc][Main2Main] Upgrade vLLM to 0427
+- 2026-04-24 vllm-project/vllm#40780 (+167/-0) [CI/Build] Add e2e test for ViT CUDA graph
+- 2026-04-23 vllm-project/vllm#40580 (+40/-6) [MM][CG] Support `--enable-vit-cuda-graph` option for VLM examples
+- 2026-04-21 vllm-project/vllm#40445 (+46/-15) [MM][CG] Optimize default `max_frames_per_batch` auto-infer for ViT CUDA graph video inference
+- 2026-04-21 vllm-project/vllm#40335 (+291/-101) [MM][Misc] Support image+video mixed inputs (per prompt) for VLM examples
+- 2026-04-21 vllm-project/vllm#40355 (+2/-5) [Doc] Update ViT CUDA graph doc for mixed (image+video) inputs
+- 2026-04-14 vllm-project/vllm#38061 (+583/-68) [MM][Perf][CG] Support ViT full CUDA graph for Qwen3-VL video inference
+    - > 36 passed, 3 warnings in 10.04s
+    - > FLASH_ATTN | -24.52% (3.67ms -> 4.57ms) | +61.66% (17.03ms -> 6.53ms)
+    - > FLASHINFER | +21.84% (8.38ms -> 6.55ms) | +87.60% (58.62ms -> 7.27ms)
+    - > FLASH_ATTN | +13.44% (5.43ms -> 4.70ms) | +83.22% (51.25ms -> 8.60ms)
+- 2026-04-08 vllm-project/vllm-ascend#8032 (+1/-7) [Misc] Remove useless Conv2d CustomOp
+- 2026-03-23 vllm-project/vllm-ascend#7104 (+42/-4) [MM][Perf] Pre-compute `seq_lens` and put it on CPU before ViT vision blocks for better performance
+    - > Request throughput (req/s): 6.36
+    - > Output token throughput (tok/s): 781.78
+    - > Peak output token throughput (tok/s): 2475.00
+    - > Total token throughput (tok/s): 1207.07
+- 2026-03-23 vllm-project/vllm-ascend#7427 (+348/-14) [Bugfix] Fix multi-instance serving OOM on single card
+- 2026-03-12 vllm-project/vllm#36605 (+52/-40) [MM][OOT] Support CPU `seq_lens` for OOT MMEncoderAttention kernels
+- 2026-03-06 vllm-project/vllm-ascend#7017 (+35/-0) [MM][Perf] Enable 2.7x faster for convolution computation with aclnn BatchMatMulV2
+    - > After this PR, **TTFT** has been reduced by **0.95%** ⬇️ and **throughput** has been increased by **0.59%** ⬆️.
+    - > # Test latency
+    - > Request throughput (req/s): 6.11
+    - > Output token throughput (tok/s): 751.48
+- 2026-03-04 vllm-project/vllm#35981 (+6/-0) [Misc] Support OOT linear method registering
+- 2026-03-04 vllm-project/vllm#33753 (+8/-1) [PluggableLayer][MM] Add PluggableLayer for RelPosAttention
+- 2026-02-26 opensourceways/agent-skills#7 (+682/-0) [Skill] Add open-source-engineer-schedule-planning-master skill
+    - > This is your primary focus for the week. Allocate approximately **50-60%** of your time to this task. Key activities include:
+    - > ✅ **Complete Week 1 of Qwen3-VL optimization** with measurable performance improvements (target: 10-20% improvement in inference speed)
+- 2026-02-26 vllm-project/vllm-ascend#6448 (+44/-21) [MM][Perf] Use `seq_lens` CPU cache to avoid frequent d2h copy for better performance
+    - > - **TTFT** has been reduced by **7.43%** ⬇️.
+    - > - **Throughput** has been increased by **1.23%** ⬆️.
+    - > Request throughput (req/s): 6.08
+    - > Output token throughput (tok/s): 748.45
+- 2026-02-25 vllm-project/vllm-ascend#6625 (+58/-32) [Refactor][Bugfix] Use upstream `mem_utils` for profiling and correct non-torch memory recorded during profiling
+- 2026-02-04 vllm-project/vllm#33750 (+17/-15) [MM] Align the prefix of MMEncoderAttention with Attention
+- 2026-02-03 vllm-project/vllm#33674 (+58/-11) [MM] Pass `prefix` parameter to MMEncoderAttention
+- 2026-01-26 vllm-project/vllm-ascend#6248 (+43/-43) [Doc] Update `max_tokens` to `max_completion_tokens` in all docs
+- 2026-01-26 vllm-project/vllm-ascend#6204 (+6/-4) [MM][Perf] Parallelize Q/K/V padding in AscendMMEncoderAttention for better performance
+    - > Request throughput (req/s): 8.17
+    - > Output token throughput (tok/s): 1004.18
+    - > Peak output token throughput (tok/s): 3073.00
+    - > Total token throughput (tok/s): 1548.90
+- 2026-01-19 vllm-project/vllm-ascend#5855 (+19/-0) [Bugfix][MM] Fix multi-modal inference OOM issues by setting `expandable_segments:True`
+- 2026-01-15 vllm-project/vllm-ascend#5331 (+209/-1) [Doc] Add tutorials for Qwen3-VL-30B-A3B-Instruct
+- 2026-01-14 vllm-project/vllm#32322 (+21/-25) [Misc] Make mem utils can be reused by other platforms
+- 2026-01-13 vllm-project/vllm-ascend#5799 (+24/-26) [MM][Perf] Merge Q/K split to simplify AscendApplyRotaryEmb for better performance
+    - > - Merge Q/K split to simplify the logic of calling `torch_npu.npu_rotary_mul()` for better performance (TPOT has been reduced by **6.22%**).
+    - > Request throughput (req/s): 1.68
+    - > Output token throughput (tok/s): 167.05
+    - > Peak output token throughput (tok/s): 261.00
+- 2026-01-09 vllm-project/vllm#30886 (+441/-5) [Doc] Add developer guide for CustomOp
+- 2026-01-06 vllm-project/vllm-ascend#5319 (+44/-43) [MM][Bugfix] Update `hf_config` to `hf_text_config`
+- 2025-12-23 vllm-project/vllm-ascend#4667 (+71/-260) [CustomOp] Register AscendApplyRotaryEmb CustomOp and remove related patch
+- 2025-12-22 vllm-project/vllm-ascend#4750 (+114/-39) [CustomOp] Register AscendMMEncoderAttention CustomOp and remove related patch
+- 2025-12-19 vllm-project/vllm#31021 (+35/-28) [CustomOp][Refactor] Extract common methods for ApplyRotaryEmb CustomOp
+- 2025-12-16 vllm-project/vllm-ascend#5058 (+3/-149) [Doc] Update structured output doc with upstream link
+- 2025-12-16 vllm-project/vllm#29873 (+553/-280) [CustomOp] Extract ApplyRotaryEmb as CustomOp and unify the dispatch logic
+    - > Request throughput (req/s): 9.78
+    - > Output token throughput (tok/s): 478.14
+    - > Peak output token throughput (tok/s): 4560.00
+    - > Total token throughput (tok/s): 1400.92
+- 2025-12-15 vllm-project/vllm#30125 (+1264/-853) [CustomOp][MM] Extract MMEncoderAttention as CustomOp and replace the backend of QwenVisionAttention with it.
+- 2025-12-15 vllm-project/vllm#30547 (+7/-2) [CustomOp] Support object-level enable for CustomOp
+- 2025-12-11 vllm-project/vllm-ascend#4015 (+3/-149) [Doc] Update structured output doc with upstream link
+- 2025-12-04 vllm-project/vllm-ascend#4672 (+6/-666) [MM][Patch] Remove patch for cos/sin cache
+- 2025-12-03 vllm-project/vllm-ascend#4670 (+1/-0) [Misc] Add cann custom ops to `.gitignore`
+- 2025-12-01 vllm-project/vllm-ascend#4577 (+253/-273) [MM][Model] Remove Qwen3-VL modeling files
+- 2025-11-29 vllm-project/vllm-ascend#4534 (+212/-590) [MM][Model] Remove Qwen2-VL modeling files
+- 2025-11-28 vllm-project/vllm-ascend#4349 (+802/-2100) [MM][Model][Perf] Remove Qwen2.5-VL modeling files and add patch for VisionAttention
+    - > - Mean TTFT has has been reduced **24.76%**.
+    - > - Mean TPOT has been reduced **18.03**.
+    - > Request throughput (req/s): 4.41
+    - > Output token throughput (tok/s): 450.48
+- 2025-11-25 vllm-project/vllm-ascend#4385 (+1/-1) [MM][Bugfix] Minor fix for VL model verification
+- 2025-11-25 vllm-project/vllm-ascend#4384 (+1/-1) [MM][Bugfix] Minor fix for VL model verification
+- 2025-11-21 vllm-project/vllm-ascend#4222 (+19/-1) [MM][Bugfix] Add error log for VL models when enabling FLASHCOMM
+- 2025-11-21 vllm-project/vllm-ascend#4272 (+19/-1) [MM][Bugfix] Add error log for VL models when enabling FLASHCOMM
+- 2025-11-19 vllm-project/vllm#26487 (+144/-85) [Model][Mamba] Add selector for mamba attention backend and make it pluggable for other device
+- 2025-11-14 vllm-project/vllm#28455 (+277/-66) [Model][MM] Extract conv layer as CustomOp
+- 2025-11-14 vllm-project/vllm-ascend#4200 (+3/-0) [Misc] Add benchmark results into `.gitignore`
+- 2025-11-06 vllm-project/vllm-ascend#4027 (+13/-3) [MM][Bugfix] Add MoE verification for multi-modal models (#3897)
+- 2025-11-04 vllm-project/vllm-ascend#3897 (+13/-3) [MM][Bugfix] Add MoE verification for multi-modal models
+- 2025-10-27 vllm-project/vllm#27556 (+28/-12) [Bugfix] Limit the default value of `max_model_len` when it is not specified by users
+- 2025-10-27 vllm-project/vllm-ascend#3606 (+245/-125) [MM][Doc] Update online serving tutorials for `Qwen2-Audio`
+- 2025-10-24 ray-project/ray#58038 (+3/-3) [Doc] Minor Fix for doc typos
+- 2025-10-23 vllm-project/vllm-ascend#2524 (+12/-66) [Structured Output] Replace `apply_grammar_bitmask()` method with that in vllm to avoid maintenance
+- 2025-09-19 vllm-project/vllm-ascend#2980 (+18/-26) [CustomOp] Register AscendSharedFusedMoE custom op
+- 2025-09-18 vllm-project/vllm#21999 (+84/-71) [Structured Output][Refactor] Move `apply_grammar_bitmask()` method from `ModelRunner` to structured output utils
+- 2025-09-03 vllm-project/vllm-ascend#2601 (+23/-0) [Bugfix] Fix long context seq accuracy problem for `GLM4.5`
+- 2025-09-01 vllm-project/vllm-ascend#2645 (+7/-5) [v0.9.1][Bugfix] Fix guided decoding invalid backend
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+    - > ========================================================== 3 passed, 5 skipped, 3 warnings in 193.21s (0:03:13) ===========================================================
+- 2025-08-29 vllm-project/vllm-ascend#2490 (+30/-1) [v0.9.1][Doc] Update FAQ
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-08-25 vllm-project/vllm-ascend#2518 (+3/-2) [Doc] Update release version info
+- 2025-08-25 vllm-project/vllm-ascend#2512 (+5/-3) [Doc] Update `v0.9.1rc3` doc
+- 2025-08-25 vllm-project/vllm-ascend#2283 (+4/-1) [Structured Output][CI] Add test for `outlines` backend for structured output in CI
+- 2025-08-22 vllm-project/vllm-ascend#2488 (+310/-280) [Doc] Add release note for `v0.9.1rc3`
+- 2025-08-22 vllm-project/vllm-ascend#2431 (+38/-6) [0.9.1][Doc] Add release note for `v0.9.1rc3`
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-08-22 vllm-project/vllm-ascend#2478 (+70/-5) [Bugfix] Fix the bug that qwen3 moe doesn't work with aclgraph
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-08-19 vllm-project/vllm-ascend#2314 (+41/-31) [Bugfix] Fix `grammar_bitmask` IndexError caused by outdated `apply_grammar_bitmask` method
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-08-19 vllm-project/vllm-ascend#2017 (+24/-75) [3/N][Refactor] Move `torchair_attention` to `torchair` dir
+- 2025-08-15 vllm-project/vllm#22481 (+13/-3) [Structured Output] Make the output of structured output example more complete
+- 2025-08-14 vllm-project/vllm-ascend#2193 (+46/-46) [Misc] Remove redundant imported `envs`, using `envs_ascend` instead
+- 2025-08-14 vllm-project/vllm-ascend#1995 (+150/-102) [2/N][Refactor] Refactor V1 attention for better extensibility
+    - > ===================================================================== 10 passed, 1 warning in 0.43s ======================================================================
+- 2025-07-29 vllm-project/vllm-ascend#1392 (+184/-0) [Doc] Add performance tuning doc to main
+- 2025-07-24 vllm-project/vllm-ascend#1967 (+31/-19) [1/N][Refactor] Refactor `AscendMetaData` comments to make it clearer
+- 2025-07-21 vllm-project/vllm-ascend#1823 (+0/-1607) [Misc][V0 Deprecation] Remove V0 Model Runner
+- 2025-07-21 vllm-project/vllm-ascend#1899 (+0/-53) [Misc][V0 Deprecation] Remove Redundant Offline Distributed Inference Example
+- 2025-07-19 vllm-project/vllm-ascend#1878 (+0/-100) [Misc][V0 Deprecation] Remove Cache Engine Used for V0 Worker
+- 2025-07-18 vllm-project/vllm-ascend#1871 (+0/-591) [Misc][V0 Deprecation] Remove V0 Related Custom Ops
+- 2025-07-18 vllm-project/vllm-ascend#1835 (+2/-1229) [Misc][V0 Deprecation] Remove V0 Attention
+- 2025-07-17 vllm-project/vllm-ascend#1837 (+164/-94) [Misc][V0 Deprecation] Add `__main__` guard to all offline examples
+- 2025-07-17 vllm-project/vllm-ascend#1836 (+3/-0) [Misc] Add `fusion_result.json` to `.gitignore`
+- 2025-07-16 vllm-project/vllm-ascend#1824 (+0/-186) [Misc][V0 Deprecation] Remove Pooling Model Runner
+- 2025-07-16 vllm-project/vllm-ascend#1821 (+0/-579) [Misc][V0 Deprecation] Remove V0 Worker
+- 2025-07-16 vllm-project/vllm-ascend#1820 (+0/-737) [Misc][V0 Deprecation] Remove Multi-Step Model Runner
+- 2025-07-16 vllm-project/vllm-ascend#1810 (+0/-493) [Misc][V0 Deprecation] Remove Draft Model Runner Used for V0 Spec Decode
+- 2025-07-15 vllm-project/vllm-ascend#1805 (+9/-459) [Misc][V0 Deprecation] Remove V0 Related Codes of Test, Example and Platform
+- 2025-07-15 vllm-project/vllm-ascend#1809 (+0/-303) [Misc][V0 Deprecation] Remove Multi-Step Worker
+- 2025-07-14 vllm-project/vllm-ascend#1771 (+1/-0) [Misc] Add `include` dir to `.gitignore`
+- 2025-07-09 vllm-project/vllm-ascend#1656 (+2/-5105) [Bugfix][CI] Remove V0 Spec Decode CI
+- 2025-06-30 vllm-project/vllm-ascend#1459 (+0/-2) [Structured Output] Remove redundant check for `grammar_bitmask`
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-30 vllm-project/vllm-ascend#1499 (+164/-0) [Doc] Add Structured Output guide
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-28 vllm-project/vllm-ascend#1394 (+10/-3) [Doc] Add Qwen2.5-VL eager mode doc
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-27 vllm-project/vllm-ascend#1426 (+272/-0) [Doc] Add guidance on how to implement and register new models
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-26 vllm-project/vllm-ascend#1371 (+151/-67) [Doc] Add qwen2-audio eager mode tutorial
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-23 vllm-project/vllm-ascend#1312 (+23/-35) [CI] Update guided decoding ut
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-18 vllm-project/vllm-ascend#1271 (+3/-12) [Bugfix][Spec Decode][0.9.1] Enable `ACL_OP_INIT_MODE=1` directly only when using V0 spec decode
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-18 vllm-project/vllm-ascend#1258 (+3/-12) [Bugfix][Spec Decode] Enable `ACL_OP_INIT_MODE=1` directly only when using V0 spec decode
+- 2025-06-09 vllm-project/vllm-ascend#1016 (+0/-54) [Patch] Remove `spec_decode.metrics` patch
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-09 vllm-project/vllm-ascend#1123 (+1/-1) [Bugfix] Set `ACL_OP_INIT_MODE` env var default to `0`
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-06-06 vllm-project/vllm-ascend#597 (+11/-0) [Misc] Add `ACL_OP_INIT_MODE` env var and set default to `1`
+- 2025-06-03 vllm-project/vllm-ascend#1046 (+2/-1) [Bugfix] Add verification for `quant_action.choices` to avoid `TypeError`
+- 2025-06-03 vllm-project/vllm-ascend#951 (+5/-17) [ModelRunner][MultiModal] Remove legacy input mapper/processor from V0
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-05-26 vllm-project/vllm-ascend#956 (+1/-1) [Log][0.7.3] Update the log level of `Failed to import vllm_ascend_C:...` from `error` to `warning`
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-05-26 vllm-project/vllm-ascend#954 (+2/-0) [Doc][0.7.3] Add modelscope version restriction in installation doc
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-05-23 vllm-project/vllm#16983 (+11/-7) [Misc] Replace `cuda` hard code with `current_platform`
+- 2025-05-23 vllm-project/vllm-ascend#928 (+289/-4) [Bugfix][0.7.3] Add unpadded Qwen2.5-VL for verl scenario
+- 2025-05-23 vllm-project/vllm-ascend#915 (+663/-51) [Model][0.7.3] Add support for Qwen3-MoE model
+- 2025-05-22 vllm-project/vllm-ascend#918 (+94/-2) [Bugfix][0.7.3] Update transformer utils patch
+- 2025-05-22 vllm-project/vllm-ascend#921 (+2/-0) [Doc][0.7.3] Update supported models doc
+- 2025-05-22 vllm-project/vllm-ascend#903 (+478/-0) [Model][0.7.3] Add support for Qwen3 model
+- 2025-05-21 vllm-project/vllm-ascend#858 (+100/-0) [Bugfix][0.7.3] Patch transformer utils
+- 2025-05-20 vllm-project/vllm-ascend#878 (+245/-0) [Doc][0.7.3] Add performance tuning docs
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-05-09 vllm-project/vllm#17839 (+1/-1) [V1][Structured Output] Update llguidance (`>= 0.7.11`) to avoid AttributeError (no `StructTag`) 
+- 2025-04-24 vllm-project/vllm#16954 (+17/-0) [V1][Structured Output] Clear xgrammar compiler object when engine core shut down to avoid nanobind leaked warning
+- 2025-04-22 vllm-project/vllm-ascend#603 (+69/-40) [Misc] Remove some parts of metrics patch
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-21 vllm-project/vllm#14411 (+15/-5) [Misc] Refactor platform to get device specific stream and event
+- 2025-04-18 vllm-project/vllm-ascend#576 (+2/-1) [Doc] Update v0.8.4 release note, add contents for structured output feature
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-18 vllm-project/vllm-ascend#555 (+62/-1) [V1][Structured Output] Add `apply_grammar_bitmask()` method to model runner
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-18 vllm-project/vllm-ascend#561 (+2/-23) [Doc] Update FAQ doc
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-18 vllm-project/vllm#16748 (+10/-10) [V1][Structured Output] Minor modification to `_validate_structured_output()`
+- 2025-04-16 vllm-project/vllm#16578 (+120/-126) [V1][Structured Output] Move xgrammar related utils to `backend_xgrammar.py`
+- 2025-04-16 vllm-project/vllm-ascend#531 (+0/-4) [V1][Platform] Remove `supports_structured_output()` in platform
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-15 vllm-project/vllm-ascend#519 (+37/-0) [Doc] Add environment variables doc
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-14 vllm-project/vllm-ascend#504 (+48/-0) [Doc] Update FAQ doc
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-10 vllm-project/vllm-ascend#498 (+2/-3) [Bugfix][V1] Fix wrong import in V1 worker
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-07 vllm-project/vllm-ascend#475 (+4/-0) [V1][Platform] Add `supports_structured_output()` method to Platform
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-07 vllm-project/vllm#16148 (+41/-3) [V1][Structured Output] Add `supports_structured_output()` method to Platform
+- 2025-04-03 vllm-project/vllm-ascend#461 (+58/-24) [ModelRunner][V1] Optimize V1 attention mask
+- 2025-04-02 vllm-project/vllm-ascend#452 (+1/-15) [Bugfix] Fix `Invalid device id` error for V1 when using multi discontinuous NPUs
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-04-02 vllm-project/vllm-ascend#442 (+58/-24) [ModelRunner][V1] Optimize V1 attention mask
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-26 vllm-project/vllm-ascend#376 (+1345/-13) [V1][Core] Add support for V1 Engine on v0.7.3
+- 2025-03-25 vllm-project/vllm-ascend#390 (+1/-0) [Doc] Update model support doc (add QwQ) for v0.7.3
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-25 vllm-project/vllm-ascend#388 (+1/-0) [Doc] Update model support doc (add QwQ-32B)
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-21 vllm-project/vllm#15260 (+1/-0) [Bugfix] Add int8 torch dtype for KVCache
+- 2025-03-21 vllm-project/vllm-ascend#370 (+32/-18) [Bugfix] Disable torch.compile()
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-20 vllm-project/vllm-ascend#295 (+1385/-38) [V1][Core] Add support for V1 Engine
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+    - > INFO 03-11 06:18:32 [kv_cache_utils.py:540] Maximum concurrency for 26,240 tokens per request: 28.36x
+- 2025-03-18 vllm-project/vllm#14920 (+2/-2) [Doc][V1] Fix V1 APC doc
+- 2025-03-14 vllm-project/vllm-ascend#330 (+9/-5) [Doc] Fix bugs of installation doc and format tool
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-04 vllm-project/vllm-ascend#240 (+2/-3) [Bugfix] Exclude collect_env.py from CODESPELL check in format.sh
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-04 vllm-project/vllm-ascend#224 (+0/-81) [ModelRunner] Remove redundant profile_run() in model runner
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-04 vllm-project/vllm-ascend#234 (+1/-1) [Doc] Update Feature Support doc
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-03-04 vllm-project/vllm-ascend#175 (+504/-3) [Misc] Add collect_env.py scripts for bug reporting
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-02-27 vllm-project/vllm-ascend#155 (+6/-3) [ModelRunner] Fix cuda hard code in model runner
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-02-25 vllm-project/vllm#13807 (+1/-2) [Bugfix] Modify modelscope api usage in transformer_utils
+- 2025-02-17 vllm-project/vllm-ascend#79 (+23/-3) [Doc] Update tutorials
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-02-17 vllm-project/vllm-ascend#77 (+184/-1) [Doc] Add vllm-ascend tutorials for v0.7.1
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-02-17 vllm-project/vllm-ascend#53 (+184/-1) [Doc] Add vllm-ascend usage doc & fix doc format
+    - > If possible, please consider writing useful notes for better and faster reviews in your PR.
+- 2025-02-06 vllm-project/vllm-ascend#6 (+1104/-328) [ModelRunner] Refactor model_runner for NPU
+    - > INFO 02-05 09:09:11 executor_base.py:115] Maximum concurrency for 1024 tokens per request: 1539.95x
+- 2025-01-23 cosdt/vllm-ascend#25 (+43/-12) [Doc] Update contributing doc
+- 2025-01-21 cosdt/vllm-ascend#31 (+1/-0) [Tool] Add tests dir as a target of format tools
+- 2025-01-15 vllm-project/vllm#11369 (+31/-7) [Platform] Refactor current_memory_usage() function in DeviceMemoryProfiler to Platform
+- 2025-01-13 vllm-project/vllm#11516 (+32/-17) [Platform] Move get_punica_wrapper() function to Platform
+- 2025-01-13 cosdt/vllm-ascend#10 (+448/-39) [Tool] Add format tools and execute format
+- 2025-01-09 cosdt/vllm-ascend#8 (+372/-26) [Doc][Tool] Update docs and add format.sh
+- 2025-01-09 cosdt/vllm-ascend#7 (+26/-25) [Doc][Tool] Update docs and code format
+- 2025-01-07 cosdt/vllm-ascend#6 (+8/-1) [Bugfix] Attention alibi bias shape is wrong
+- 2024-12-31 cosdt/vllm-ascend#2 (+562/-14) [Worker][Model Runner] Add npu worker and model runner
+- 2024-11-26 ggml-org/llama.cpp#10454 (+265/-101) [CANN] Improve the Inferencing Performance for Ascend NPU Device
+    - > llama_perf_sampler_print: sampling time = 148.31 ms / 445 runs ( 0.33 ms per token, 3000.39 tokens per second)
+    - > llama_perf_context_print: load time = 6240.09 ms
+    - > llama_perf_context_print: prompt eval time = 83.57 ms / 12 tokens ( 6.96 ms per token, 143.60 tokens per second)
+    - > llama_perf_context_print: eval time = 34022.09 ms / 432 runs ( 78.75 ms per token, 12.70 tokens per second)
+- 2024-10-21 2noise/ChatTTS#788 (+4/-2) Fix for Ascend NPU when using ChatTTS to sample the voice of a real speaker
+- 2024-10-16 Ascend/docs#52 (+217/-0) 增加Sentence Transformers开发文档
+- 2024-10-10 2noise/ChatTTS#777 (+40/-4) Add NPU Support
+
+## Reviewed PRs (newest first)
+
+- 2026-11-24 vllm-project/vllm#69540 by @dorado269 [merged] (APPROVED 1) [KV Offload] Remove O(n) heap compaction stalls in CPU LRU policy
+- 2026-11-22 vllm-project/vllm#69223 by @shuoyue21 [open] (COMMENTED 1, APPROVED 1) [MM][CG] Add encoder CUDA graph support for Phi-4-reasoning-vision
+- 2026-11-21 vllm-project/vllm#69090 by @ZhengGong-amd [open] (COMMENTED 1) [ROCm][Perf][DSv4] gfx942 sparse MLA decode: one workgroup per 32 heads
+- 2026-11-20 vllm-project/vllm#68836 by @ChengYao-amd [merged] (APPROVED 1) [Bugfix][KV Offload] Offload the prompt tail of every attention group
+- 2026-11-18 vllm-project/vllm#68300 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][Test] Check the AITER delayed mHC pre against the residual it wrote
+- 2026-11-17 vllm-project/vllm#68089 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][Bugfix] Refresh AITER env flags in forked processes
+- 2026-11-17 vllm-project/vllm#68072 by @ChengYM5685 [merged] (APPROVED 1) [Bugfix][ROCm][MoRIIO] Fix heterogeneous-TP WRITE of NVFP4 KV pages and replicated indexer caches
+- 2026-11-16 vllm-project/vllm#67936 by @ZhengGong-amd [merged] (APPROVED 1) [ROCm][Bugfix][DSv4.1] Build the gfx942 top-512 extension from a copy in its build directory
+- 2026-11-16 vllm-project/vllm#67857 by @whx-sjtu [merged] (APPROVED 1) [Recipe][ROCm] MiniMax-M3.1-Flash MI355X AgentX PD disaggregation over Mooncake
+- 2026-11-16 vllm-project/recipes#1262 by @whx-sjtu [merged] (APPROVED 1) Offer the Mooncake PD connector on AMD, with the ROCm transfer engine wheel
+- 2026-11-16 vllm-project/vllm#67853 by @lishuoshuo-amd [merged] (APPROVED 1) [ROCm][DSv4.1][Perf] Always use the unfolded layer-0 mHC entry on gfx942
+- 2026-11-14 vllm-project/vllm#67586 by @lishuoshuo-amd [merged] (APPROVED 1) [ROCm][Docs] Add DeepSeek-V4.1-Flash MI300X AgentX preset
+- 2026-11-13 vllm-project/vllm#67443 by @matti-palomaki-amd [merged] (APPROVED 1) [Docs][ROCm] Add Step-5-Preview recipe for MI325X and MI355X
+- 2026-11-11 vllm-project/vllm#67072 by @vgokhale [merged] (APPROVED 1) [ROCm] Fuse output proj to MoE topk and sort for M3.1 decode
+- 2026-11-10 vllm-project/vllm#66686 by @jiaqiang-dot-liu [open] (APPROVED 1) [Bugfix][Mamba] Honor --mamba-ssm-cache-dtype for the shared KDA layers
+- 2026-11-09 vllm-project/vllm#66646 by @avininjamay8 [merged] (APPROVED 1) [ROCm][Disagg][CI] Set token budgets for the MiniMax-M3 wide-EP cells
+- 2026-11-09 vllm-project/vllm#66644 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][DSv4.1] Wire AITER MegaMoE into the V4.1 model
+- 2026-11-09 vllm-project/vllm#66598 by @ZhengGong-amd [merged] (APPROVED 1) [ROCm][Perf] MXFP8 native linear: 256x256x128 tile for large prefill GEMMs on gfx950
+- 2026-11-09 vllm-project/vllm#66593 by @xiaoshingshing2 [merged] (APPROVED 1) [Spec Decode][FLy][ROCm] Normalize the top-k entropy gate and allow a FLy cost overlay with synthetic acceptance
+- 2026-11-09 vllm-project/vllm#66500 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][DSv4.1] Look up only local Engram hashes for peer-read tables
+- 2026-11-07 vllm-project/vllm#66268 by @whx-sjtu [merged] (APPROVED 1) [Recipe][ROCm] MiniMax-M3.1-Flash MI355X AgentX PD disaggregation over MoRI-IO
+- 2026-11-07 vllm-project/vllm#66219 by @ZhengGong-amd [merged] (COMMENTED 1, APPROVED 1) [ROCm][Perf][GLM-5.3-Flash] Keep the fused gated RMSNorm for the KDA o_norm
+- 2026-11-06 vllm-project/vllm#66068 by @ZhengGong-amd [open] (CHANGES_REQUESTED 1) [ROCm][Quantization] Add tuned W8A8 block-FP8 Triton GEMM configs for MI355X
+- 2026-11-06 vllm-project/vllm#66052 by @AMD-yanfeiwang [merged] (APPROVED 1) [Bugfix][DSA] Stage ShardQ indexer indices in fresh host memory each step
+- 2026-11-06 vllm-project/vllm#66051 by @azaidy [merged] (APPROVED 1) [ROCm][Muse Spark] DSpark Markov sampling with one launch a round (--monokernel)
+- 2026-11-05 vllm-project/vllm#65995 by @amd-sriram [merged] (APPROVED 1) [Bugfix][ROCm] Support AITER's preload() in FlyDSL INT4 QuickReduce init
+- 2026-11-05 vllm-project/vllm#65985 by @azaidy [merged] (APPROVED 1) [ROCm][Muse Spark] DSpark draft layers as one persistent FlyDSL launch (--monokernel)
+- 2026-11-05 vllm-project/vllm#65822 by @whx-sjtu [merged] (APPROVED 1) [Perf][KV Connector][ROCm] MoRIIO WRITE: skip blocks the decoder prefix cache already holds
+- 2026-11-04 vllm-project/vllm#65690 by @amd-weisun [open] (APPROVED 1) [Bugfix][ROCm][MoRIIO] READ: fail only the requests of a failed handshake, not the decode engine
+- 2026-11-04 vllm-project/vllm#65555 by @AMD-yanfeiwang [merged] (COMMENTED 1, APPROVED 1) [ROCm][DSv4.1] Score the sparse-indexer prefill on ShardQ token slices
+- 2026-11-04 vllm-project/vllm#65530 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf][MiniMax-M3.1] Retune the MXFP8 dot_scaled GEMM tiles for M=17-256
+- 2026-11-03 vllm-project/vllm#65478 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf][MiniMax-M3.1] Fuse the FFN-side MXFP8 activation quant into the post-attention norm and swiglu
+- 2026-11-03 vllm-project/vllm#65386 by @vgokhale [merged] (COMMENTED 1) Minimax m3.1 dspark drafter monokernel
+- 2026-11-03 vllm-project/vllm#65267 by @jiacao-amd [merged] (APPROVED 1) [Perf][ROCm][MiniMax-M3.1] Add opt-in parallel decode top-k
+- 2026-11-02 vllm-project/vllm#65132 by @zengleixin-amd [merged] (APPROVED 1) [ROCm][Perf] Build AITER MLA full-graph decode metadata in one kernel
+- 2026-11-02 vllm-project/vllm#65098 by @avininjamay8 [merged] (APPROVED 1) [ROCm][Disagg][CI] Give Wide-EP headless nodes the KV config
+- 2026-11-02 vllm-project/vllm#65084 by @Isotr0py [merged] (COMMENTED 2, APPROVED 1) [Multimodal] Refactor encoder cuda graph to support share graph buffer reuse
+- 2026-11-02 vllm-project/vllm#65076 by @whx-sjtu [merged] (APPROVED 1) [KVConnector][Mooncake] Add per-GPU device names for MooncakeStoreConnector
+- 2026-11-01 vllm-project/vllm#64994 by @whx-sjtu [merged] (COMMENTED 1, APPROVED 1) [Perf][DCP] Up-project the MLA decode output before the A2A merge
+- 2026-11-01 vllm-project/vllm#64958 by @whx-sjtu [merged] (APPROVED 1) [ROCm][Kimi-K3] Support Mooncake consumers with specialized decode
+- 2026-10-31 vllm-project/vllm#64928 by @vorapolsiloai [open] (COMMENTED 2) [ROCm][Multimodal][MiniMax-M3, M3.1-Flash] FP8 ViT attention: opt-in AITER asm path for head_dim 80 (padded to 128); single-writer scale file
+- 2026-10-30 vllm-project/vllm#64634 by @Baiiiiiiiiii [open] (COMMENTED 1) [MM][CG] Support ViT full CUDA graph for Intern-S1
+- 2026-10-29 vllm-project/vllm#64403 by @lunarwhite [merged] (COMMENTED 1, APPROVED 1) [Bugfix][ROCm] Avoid unused index caches in MiniMax-M3 sharing layers
+- 2026-10-28 vllm-project/vllm#64368 by @AMD-yanfeiwang [merged] (COMMENTED 1, APPROVED 1) [Spec Decode][ROCm] draft_lm_head_quantization for DSpark drafters
+- 2026-10-28 vllm-project/vllm#64330 by @kliuae [merged] (APPROVED 1) [Bugfix][ROCm][MoRIIO] Wait for MoRIIO WRITE mode completions in short chunks
+- 2026-10-28 vllm-project/vllm#64311 by @noone-zhhh [merged] (COMMENTED 1, APPROVED 1) [MM][CG] support ViT encoder cudagraph for DeepSeek-OCR2
+- 2026-10-27 vllm-project/vllm#64152 by @okorzh-amd [merged] (APPROVED 1) [ROCm][Perf][DSv4.1] Mono: tuned K1 at TP8
+- 2026-10-27 vllm-project/vllm#64031 by @hyukjlee [open] (COMMENTED 1, APPROVED 1) [ROCm][Perf][Kimi-K3] DSpark Markov sampling sharded over the vocabulary, one launch
+- 2026-10-27 vllm-project/vllm#64029 by @hyukjlee [merged] (APPROVED 1) [ROCm][Perf][Kimi-K3] Specialized decode K2: sentinel all-reduces, pre-AR loads, tagged x rows
+- 2026-10-27 vllm-project/vllm#64008 by @coderfeli [merged] (APPROVED 1) [ROCm][Perf] Reuse compiled FlyDSL host launchers
+- 2026-10-27 vllm-project/vllm#63965 by @BaoYunkai [closed] (APPROVED 1) [Bugfix][ROCm] Skip Mooncake on Python 3.14 in requirements/rocm.txt
+- 2026-10-27 vllm-project/vllm#63892 by @okorzh-amd [merged] (COMMENTED 1, APPROVED 1) [ROCm][Perf][DSv4.1] Mono: batch TP4 K2's X8 copies, load its push's peer bases late
+- 2026-10-27 vllm-project/vllm#63868 by @chunfangamd [merged] (APPROVED 1) [Docs][Recipe] Align MiniMax-M3 MI355X AgentX monokernel profile
+- 2026-10-26 vllm-project/vllm#63730 by @whx-sjtu [merged] (COMMENTED 1, APPROVED 1) [ROCm][Perf] Kimi-K3 prefill GEMMs on AITER tuned kernels
+- 2026-10-26 vllm-project/vllm#63727 by @mjkvaak-amd [merged] (APPROVED 1) [ROCm][Perf][Muse Spark] Add gfx942 FP8 W8A8 fused-MoE configs for E=32,N=4096
+- 2026-10-26 vllm-project/vllm#63726 by @YukioZzz [merged] (APPROVED 1) [Recipe][AMD] Refresh Kimi-K3 PD configurations
+- 2026-10-26 vllm-project/vllm#63665 by @chunfangamd [merged] (APPROVED 1) [Doc][ROCm] Update DeepSeek-V4.1-Flash MI355X AgentX scheduling profiles
+- 2026-10-26 vllm-project/vllm#63657 by @chunfangamd [merged] (APPROVED 1) [Doc][ROCm] Update Kimi-K3 MI355X AgentX scheduling cells
+- 2026-10-26 vllm-project/vllm#63637 by @RuibinCheung [merged] (COMMENTED 2, APPROVED 1) [ROCm][MiniMax-M3.1] Fuse MXFP8 activation quant into the Gemma input_layernorm for qkv_proj
+- 2026-10-24 vllm-project/vllm#63440 by @azaidy [merged] (APPROVED 1) [ROCm][Perf][Muse Spark] FlyDSL decode monokernel for DSpark verify steps on MI355X (--monokernel)
+- 2026-10-23 vllm-project/vllm#63342 by @hyukjlee [merged] (APPROVED 1) [ROCm][Perf][Kimi-K3] Use block_m=128 for the fused KDA prefill conv1d
+- 2026-10-23 vllm-project/vllm#63266 by @charxwu [merged] (APPROVED 1) [Bugfix][KV Offload] Reject misaligned chunked-local CPU suffix hits
+- 2026-10-22 vllm-project/vllm#63117 by @BaoYunkai [merged] (CHANGES_REQUESTED 1, APPROVED 1) [Bugfix][ROCm] Take the AITER MLA KV cache dtype from the group's spec
+- 2026-10-22 vllm-project/vllm#63116 by @BaoYunkai [merged] (APPROVED 1) [Bugfix][ROCm] Size AITER MLA persistent metadata for every decode query length
+- 2026-10-22 vllm-project/vllm#63099 by @BaoYunkai [merged] (COMMENTED 1, APPROVED 1) [Bugfix][ROCm] Match the DeepSeek-V4.1 FP8 config in the shared-expert FSE compatibility check
+- 2026-10-22 vllm-project/vllm#63082 by @lishuoshuo-amd [merged] (APPROVED 1) [Bugfix][ROCm][MiniMax-M3] Reject IndexCache overrides that miss text_config
+- 2026-10-22 vllm-project/vllm#63076 by @chennyiiis [merged] (APPROVED 1) [ROCm][Perf] Triton sigmoid+bias top-k when MoE grouping eliminates nothing
+- 2026-10-22 vllm-project/vllm#63074 by @LLBeYourself [merged] (CHANGES_REQUESTED 1, APPROVED 1) [Model] dots.ocr: support encoder CUDA graph
+- 2026-10-22 vllm-project/vllm#63031 by @YukioZzz [merged] (COMMENTED 1, APPROVED 1) [ROCm][Kimi-K3] Support MoRIIO consumers with specialized decode
+- 2026-10-20 vllm-project/vllm#62712 by @micah-wil [merged] (APPROVED 1) [ROCm][Perf][MiniMax-M3] MonoKernel decode for M3 MXFP4 on MI355X
+- 2026-10-17 vllm-project/vllm#62131 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf][DSv4.1] Mono decode for the DSpark draft layers
+- 2026-10-16 vllm-project/vllm#62007 by @avininjamay8 [merged] (APPROVED 1) [ROCm][DI][CI]  Add DeepSeek-V3 NIXL accuracy steps
+- 2026-10-16 vllm-project/vllm#61950 by @whx-sjtu [merged] (APPROVED 1) [Bugfix][ROCm] Fix Kimi K3 online quantization with padded projections
+- 2026-10-16 vllm-project/vllm#61943 by @whx-sjtu [merged] (APPROVED 1) [ROCm][Perf] Use AITER top-k for the DeepSeek-V3.2/GLM-5 sparse indexer
+- 2026-10-13 vllm-project/vllm#61482 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf][DSv4] Standalone mono decode layer for DeepSeek-V4-Pro on MI355X
+- 2026-10-13 vllm-project/vllm#61435 by @seungrokj [merged] (APPROVED 1) [ROCm][Perf][Kimi-K3] Specialized decode on MI355X: K1/K2 + MLA M1a/M1b (FlyDSL, TP8, DCP1/DCP8)
+- 2026-10-13 vllm-project/recipes#1102 by @YukioZzz [merged] (APPROVED 1) [AMD][Kimi-K3] Add prefill/decode deployment recipe
+- 2026-10-13 vllm-project/vllm#61345 by @AMD-yanfeiwang [merged] (COMMENTED 1, APPROVED 1) [ROCm][DSv4] Require explicit MXFP4 opt-in for MegaMoE shared-expert fusion
+- 2026-10-13 vllm-project/vllm#61311 by @simondanielsson [open] (COMMENTED 1) [Core] Shared abstractions for specialized decode kernels
+- 2026-10-11 vllm-project/vllm#61082 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf][DSv4.1] Mono decode on every backbone layer
+- 2026-10-10 vllm-project/vllm#61004 by @AMD-yanfeiwang [merged] (APPROVED 1) [ROCm][DSv4] Fuse the shared expert into AITER MegaMoE
+- 2026-10-09 vllm-project/vllm#60867 by @MIR-AMD [merged] (APPROVED 1) [KV Connector][ROCm] MoRIIO: hybrid READ for several attention groups and shared-group speculative methods
+- 2026-10-09 vllm-project/vllm#60852 by @yuzhouo7 [merged] (COMMENTED 1, APPROVED 1) [Bugfix][MoRIIO] Handle WRITE cancellation before submission
+- 2026-10-08 vllm-project/vllm#60687 by @cjackal [merged] (COMMENTED 1) [Bugfix][Model] Fix Gemma4 encoder CG with `max_soft_tokens` set
+- 2026-09-29 vllm-project/vllm#59266 by @lcskrishna [merged] (APPROVED 1) [ROCm][DI][CI] Enable WideEP EP16/DP16 tests 
+- 2026-09-29 vllm-project/vllm#59124 by @gbyu-amd [merged] (APPROVED 1) [ROCm][Perf][MLA] Add opt-in FlyDSL FP8 prefill attention for AITER MLA
+- 2026-09-28 vllm-project/vllm#59070 by @whx-sjtu [merged] (APPROVED 1) [ROCm][MLA] Keep DCP prefill context in FP8 through AllGather
+- 2026-09-28 vllm-project/vllm#59069 by @whx-sjtu [merged] (APPROVED 1) [ROCm][Kimi-K3] Fuse AttnRes output with per-token FP8 input quantization
+- 2026-09-28 vllm-project/vllm#59058 by @yuzhouo7 [merged] (APPROVED 1) [Bugfix][MoRIIO] Preserve WRITE receive mappings after consumer abort
+- 2026-09-28 vllm-project/vllm#58967 by @AndreasKaratzas [merged] (COMMENTED 1, APPROVED 1) [Bugfix][ROCm] Keep Mooncake bootstrap ports bound during startup
+- 2026-09-27 vllm-project/vllm#58925 by @Isotr0py [merged] (APPROVED 1) [Multimodal] Optimize encoder cudagraph padding logic
+- 2026-09-27 vllm-project/vllm#58897 by @ZhengGong-amd [merged] (APPROVED 1) [Perf][MoE] Cheaper triton_kernels 3.8 routing build in the OAI Triton MoE
+- 2026-09-26 vllm-project/vllm#58819 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf] Add opt-in a4w4 (FP4 activation) MoE for DeepSeek V4.1 on AITER
+- 2026-09-25 vllm-project/vllm#58743 by @YukioZzz [merged] (COMMENTED 1, APPROVED 1) [ROCm][Kimi-K3] Support BF16 KDA recurrent state
+- 2026-09-25 vllm-project/vllm#58689 by @tuukkjs [merged] (COMMENTED 2, APPROVED 1) [ROCm][DSv4.1] Disambiguate ROCm attention class names
+- 2026-09-25 vllm-project/vllm#58683 by @AndreasKaratzas [merged] (APPROVED 1) [CI][ROCm] Mirror large-model GSM8K evaluations on MI355
+- 2026-09-25 vllm-project/vllm#58671 by @cagrikymk [merged] (APPROVED 1) [ROCm][DSv4.1] Paged MXFP4 sparse indexer on aiter's MQA-logits kernel
+- 2026-09-25 vllm-project/vllm#58655 by @ahmed-bsod [merged] (APPROVED 1) [ROCm][DSv4.1][Perf] Run the delayed mHC seams through aiter's fused Triton kernel
+- 2026-09-25 vllm-project/vllm#58654 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Mirror split kernel groups on MI355 and fix exposed tests
+- 2026-09-24 vllm-project/vllm#58589 by @avininjamay8 [merged] (COMMENTED 1, APPROVED 1) [Bugfix][ROCm][GLM-5.2] Stop forcing skip_final_all_reduce on AMD DSA model path
+- 2026-09-24 vllm-project/vllm#58585 by @avininjamay8 [merged] (COMMENTED 1, APPROVED 1) [Bugfix][ROCm][Disagg] Allow MoRIIO HMA per-layer block_len
+- 2026-09-24 vllm-project/vllm#58539 by @ZhengGong-amd [merged] (APPROVED 1) [ROCm][DSv4.1][Perf] Use the shared prefill chunk plan in the ROCm sparse prefill
+- 2026-09-23 vllm-project/vllm#58456 by @Fangzhou-Ai [merged] (COMMENTED 1, APPROVED 1) [ROCm][DSv4.1][Perf] Emit MXFP8 from the sparse decode reduce and run wo_a as a grouped FP8 GEMM
+- 2026-09-23 vllm-project/vllm#58433 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Mirror generic GEMM-RS/AR on MI355
+- 2026-09-23 vllm-project/vllm#58432 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Add the MI355 TurboQuant t3nc mirror
+- 2026-09-23 vllm-project/vllm#58405 by @ZhengGong-amd [merged] (APPROVED 1) [ROCm][DSv4][Perf] Use the shared prefill chunk plan in the ROCm sparse prefill
+- 2026-09-23 vllm-project/vllm#58284 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Add MI355 TP2 AR-RMS and B200 fusion mirrors
+- 2026-09-23 vllm-project/vllm#58282 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Mirror the three TurboQuant evaluation groups on MI355
+- 2026-09-23 vllm-project/vllm#58281 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Add MI355 dense NVFP4 and MoRI kernel mirrors
+- 2026-09-23 vllm-project/vllm#58275 by @AndreasKaratzas [merged] (APPROVED 1) [Bugfix] Capture prefill kernels for mixed FULL graphs
+- 2026-09-23 vllm-project/vllm#58272 by @AndreasKaratzas [merged] (APPROVED 1) [Tests] Select V2 for diffusion scheduler unit tests
+- 2026-09-23 vllm-project/vllm#58271 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Include Python tooling in ROCm CI artifacts
+- 2026-09-22 vllm-project/vllm#58099 by @AndreasKaratzas [merged] (COMMENTED 1, APPROVED 1) [ROCm][Compile] Fuse AITER static FP8 attention output
+- 2026-09-22 vllm-project/vllm#58092 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][Bugfix] Register MRV2 sampler JIT warmups
+- 2026-09-22 vllm-project/vllm#58091 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][Test] Check GDN prefill numerics and output ownership
+- 2026-09-22 vllm-project/vllm#58089 by @AndreasKaratzas [merged] (COMMENTED 2, APPROVED 1) [ROCm][Bugfix] Keep zero MiniMax MXFP8 activation blocks finite
+- 2026-09-21 vllm-project/vllm#57906 by @Fangzhou-Ai [merged] (APPROVED 1) [Bugfix][ROCm][DSv4.1] Disable SWA bounded replay on ROCm
+- 2026-09-21 vllm-project/vllm#57870 by @AndreasKaratzas [merged] (APPROVED 1) [CI][ROCm] Make Python-only installation failures blocking
+- 2026-09-21 vllm-project/vllm#57865 by @AndreasKaratzas [closed] (COMMENTED 1) [Bugfix] Account for workspace retained by graph profiling before KV sizing
+- 2026-09-20 vllm-project/vllm#57832 by @peymanr [merged] (APPROVED 1) [ROCm][Model][MiniMax-M3] Context-parallel sparse lightning indexer (Triton, opt-in)
+- 2026-09-18 vllm-project/vllm#57568 by @BaoYunkai [merged] (COMMENTED 1, APPROVED 1) [Bugfix][Spec Decode] Implement get_top_tokens() on the ROCm DeepSeek V4 MTP drafter
+- 2026-09-18 vllm-project/vllm#57491 by @JohnQin-llm [merged] (APPROVED 1) [ROCm][DSv4.1] Keep the Engram tables in host memory on ROCm
+- 2026-09-18 vllm-project/vllm#57478 by @Fangzhou-Ai [closed] (COMMENTED 1) [ROCm][DSv4.1][Perf] Fused router gate for gfx950
+- 2026-09-17 vllm-project/vllm#57434 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][DSv4.1][Perf] Reuse the decode topk ragged metadata across layers
+- 2026-09-17 vllm-project/vllm#57379 by @trueoneplusone [open] (COMMENTED 1) [Model][Perf] Add LLaVA-OneVision encoder CUDA graph support
+- 2026-09-16 vllm-project/vllm#57108 by @siliangchen-amd [merged] (COMMENTED 1, APPROVED 1) [Bugfix][ModelLoader] Make enable_weights_track check quantized layers
+- 2026-09-15 vllm-project/vllm#57071 by @xiao-llm [merged] (APPROVED 1) [Bugfix][ROCm] AMD-Quark mixed-precision DeepSeek-V4.1 support
+- 2026-09-15 vllm-project/vllm#56996 by @ZhengGong-amd [merged] (COMMENTED 1, APPROVED 1) [Perf][Attention] Source Triton metadata builder geometry from kv_cache_spec
+- 2026-09-14 vllm-project/vllm#56834 by @LiuYinfeng01 [open] (COMMENTED 1) [ROCm][Perf] Fuse the DeepSeek-V4 MXFP4 indexer K writer into one kernel (gfx950)
+- 2026-09-14 vllm-project/vllm#56812 by @ZhengGong-amd [closed] (CHANGES_REQUESTED 1) [ROCm][Perf] Route untuned fp8 block-scale GEMMs to AITER Triton at large M
+- 2026-09-14 vllm-project/recipes#972 by @haic0 [merged] (APPROVED 1) Update  InferenceX MI355X agentic recipes
+- 2026-09-14 vllm-project/vllm#56758 by @ChuanLi1101 [merged] (COMMENTED 1, APPROVED 1) [Scheduler] Add --max-num-active-seqs to cap RUNNING admission
+- 2026-09-12 vllm-project/vllm#56560 by @JohnQin-llm [merged] (APPROVED 1) [ROCm][DSv4.1][Perf] Dequantize the MXFP8 weight once when dot_scaled cannot be used
+- 2026-09-10 vllm-project/vllm#56343 by @JohnQin-llm [merged] (COMMENTED 1, APPROVED 1) [ROCm] Stage large pageable H2D copies instead of registering them
+- 2026-09-09 vllm-project/vllm#56170 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Performance] Avoid blocking MiniMax M3 scalar upload
+- 2026-09-08 vllm-project/vllm#55968 by @micah-wil [merged] (APPROVED 1) [ROCm] Bump AITER to v0.1.21.post2
+- 2026-09-07 vllm-project/recipes#932 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm] Correct DeepSeek-V4-Pro shared-expert fusion note
+- 2026-09-05 vllm-project/vllm#55504 by @DimensionSTP [merged] (APPROVED 1) [Bugfix] Bound GDN speculative decode query widths
+- 2026-09-05 vllm-project/recipes#928 by @chunfangamd [merged] (APPROVED 1) [ROCm] Document DeepSeek-V4-Pro MI355X 8K/1K InferenceX reproduction
+- 2026-09-04 vllm-project/vllm#55368 by @sshlyapn [merged] (COMMENTED 1, APPROVED 1) [ROCm][MoE] Pad the AITER MoE intermediate size at allocation time, and round the expert-group count to a kernel that exists
+- 2026-09-04 vllm-project/vllm#55335 by @a-sidorova [merged] (APPROVED 1) [K2 Horizon] fold partial-RoPE permutation into q/k (and norm) weights
+- 2026-09-03 vllm-project/vllm#55104 by @xiaofei-zheng [merged] (APPROVED 1) [ROCm][MXFP4] Align the AITER W4A4 MoE intermediate size to 128
+- 2026-09-03 vllm-project/vllm#55094 by @AndreasKaratzas [merged] (APPROVED 1) [CI][AMD] Avoid expandable segments in LoRA TP tests
+- 2026-09-03 vllm-project/vllm#55057 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Add MiniMax reduce RMS kernel coverage
+- 2026-09-02 vllm-project/vllm#55001 by @afriedri-amd [merged] (APPROVED 1) [ROCm] Refactor tuned gemms
+- 2026-09-02 vllm-project/vllm#54920 by @AndreasKaratzas [closed] (APPROVED 1) [CI][ROCm] Stabilize Qwen 1.5 MoE GSM8K evals
+- 2026-09-02 vllm-project/vllm#54898 by @AndreasKaratzas [merged] (APPROVED 1) [CI][ROCm] Prefetch safetensors weights in AMD CI
+- 2026-09-02 vllm-project/vllm#54894 by @LiuYinfeng01 [merged] (COMMENTED 2, APPROVED 1) [ROCm][DSV4][Perf] Use FP8 WO_A output projection
+- 2026-09-02 vllm-project/vllm#54893 by @AndreasKaratzas [merged] (APPROVED 1) [CI][Spec Decode] Add MTP placeholder-token regression coverage
+- 2026-09-02 vllm-project/vllm#54855 by @jiacao-amd [merged] (COMMENTED 1, APPROVED 1) [ROCm][Perf] Route large DSV4 sparse prefill to AITER OPUS
+- 2026-09-02 vllm-project/vllm#54852 by @AndreasKaratzas [merged] (APPROVED 1) [CI][ROCm] Add DSpark evals
+- 2026-09-01 vllm-project/vllm#54849 by @rasmith [merged] (APPROVED 1) [ROCm][CI][The Rock 10] Fix (MI355) Quantized Models failure on The Rock 10 with Triton 3.8.x
+- 2026-09-01 vllm-project/vllm#54787 by @benenzhu [merged] (CHANGES_REQUESTED 1, APPROVED 1) [ROCm][Perf][M3] Fused allreduce+GemmaRMSNorm fast path
+- 2026-09-01 vllm-project/vllm#54770 by @jimmy-adams [merged] (APPROVED 1) [Bugfix][Quantization] Register Quark per-block FP8 scales as weight_scale
+- 2026-08-31 vllm-project/vllm#54535 by @weitliao [merged] (APPROVED 1) [AMD][Minimax-M3][perf] Enable packed LBHNC AITER QK-norm fusion for MiniMax-M3 on ROCm
+- 2026-08-30 vllm-project/vllm#54408 by @AndreasKaratzas [merged] (APPROVED 1) [CI][ROCm] Avoid redundant image pulls during smoke validation
+- 2026-08-29 vllm-project/recipes#886 by @chunfangamd [merged] (APPROVED 1) [ROCm] Update MiniMax-M3 InferenceX MI355X reproduction
+- 2026-08-28 vllm-project/vllm#54194 by @ZhengGong-amd [merged] (APPROVED 1) [Kernel] Make prefix-prefill tiling independent of the KV page size
+- 2026-08-27 vllm-project/vllm#53987 by @eecspan [merged] (COMMENTED 1, APPROVED 1) [Spec Decode][ROCm] Add FLy: entropy-gated deferred verification for draft-model speculative decoding
+- 2026-08-26 vllm-project/vllm#53838 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][DSV4][Perf] Fuse DeepSeek V4 C4 compressor GEMMs
+- 2026-08-26 vllm-project/vllm#53821 by @andyluo7 [merged] (APPROVED 1) [Bugfix][ROCm] Preserve AITER unified-attention metadata during graph replay
+- 2026-08-25 vllm-project/vllm#53698 by @avininjamay8 [merged] (APPROVED 1) [Bugfix][ROCm][Disagg] Fix MoRIIO shared KV memory region registration
+- 2026-08-25 vllm-project/vllm#53664 by @haic0 [merged] (COMMENTED 1, APPROVED 1) [Rocm][Kimi-k3] Fix pipeline_parallel support for the kimik3 DCP mode
+- 2026-08-24 vllm-project/vllm#53492 by @cagrikymk [merged] (APPROVED 1) [ROCm][MLA] Enable sparse MLA Gluon kernel from Aiter
+- 2026-08-22 vllm-project/vllm#53399 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][CI] Add MTP and other spec-decode acceptance coverage
+- 2026-08-19 vllm-project/vllm#52921 by @charxwu [merged] (COMMENTED 2, APPROVED 1) [Bugfix] Align CPU offload pool size across PP/spec-decode workers
+- 2026-08-19 vllm-project/vllm#52882 by @Fangzhou-Ai [merged] (COMMENTED 1, APPROVED 1) [ROCm][Perf] Optimize DeepSeek V4 C4A top-k with AITER
+- 2026-08-14 vllm-project/vllm#52376 by @Gusanidas [open] (COMMENTED 1) [Bugfix][LoRA] Disable encoder graphs for tower LoRA
+- 2026-08-12 vllm-project/vllm#52052 by @tpopp [merged] (COMMENTED 1, APPROVED 1) [ROCm] Use silu_and_mul_with_clamp's torch._C op
+- 2026-08-12 vllm-project/vllm#52033 by @simondanielsson [merged] (COMMENTED 1, APPROVED 1) [Perf][ROCm] Dual-stream decode with hipgraphs
+- 2026-08-12 vllm-project/vllm#52024 by @simondanielsson [merged] (APPROVED 1) Revert "[Perf][ROCm] Dual-stream decode with hipgraphs"
+- 2026-08-10 vllm-project/vllm#51721 by @AndreasKaratzas [merged] (APPROVED 1) [Bugfix][ROCm][CI] Stabilize build context and source caches
+- 2026-08-10 vllm-project/vllm#51705 by @YukioZzz [merged] (APPROVED 1) [ROCm][MLA][DCP] Support causal multi-token verification
+- 2026-08-10 vllm-project/vllm#51633 by @wangxiyuan [merged] (APPROVED 1) [Platform] Add check_runner_kv_caches_multi_layer
+- 2026-08-09 vllm-project/vllm#51563 by @coderfeli [open] (COMMENTED 1) [ROCm] Migrate W4A16 FlyDSL MoE to AITER API
+- 2026-08-05 vllm-project/vllm#51171 by @yudigege86 [merged] (COMMENTED 1, APPROVED 1) [ROCm][MLA] Reach FULL cudagraphs for AITER MLA speculative decoding
+- 2026-08-04 vllm-project/vllm#51040 by @xiaohuguo2023 [merged] (COMMENTED 1, APPROVED 1) [ROCm][K3] Extend FP8 asm MLA prefill to non-divisor small head counts
+- 2026-08-04 vllm-project/vllm#51004 by @haic0 [open] (COMMENTED 1) [Rocm] Fix LMcache support issues for the kimik3-dspark model
+- 2026-08-03 vllm-project/vllm#50814 by @LiuYinfeng01 [merged] (APPROVED 1) [Kernel] Add opt-in load-time MXFP4 dequantization
+- 2026-08-02 vllm-project/vllm#50727 by @AndreasKaratzas [merged] (COMMENTED 1, APPROVED 1) [Bugfix][MoE] Fix fused block-scale orientation
+- 2026-07-29 vllm-project/vllm#50314 by @andy-neuma [merged] (APPROVED 1) [CI] Zen5 image build
+- 2026-07-27 vllm-project/vllm#49934 by @Isotr0py [merged] (COMMENTED 1, APPROVED 1) [1/N] Unify multiple-path encoder cuda graph support
+- 2026-07-26 vllm-project/vllm#49852 by @Isotr0py [merged] (COMMENTED 1, APPROVED 1) [MRV2][Multimodal] Enable encoder cuda graph for model runner v2
+- 2026-07-20 vllm-project/vllm#49192 by @wentian-byte [closed] (CHANGES_REQUESTED 1) [Bugfix][Test] Stub config in encoder cudagraph test helper _make_manager_with_budgets
+- 2026-07-17 vllm-project/vllm#48989 by @itej89 [merged] (APPROVED 1) [ROCm] DeepSeek-V4-Pro PD Disaggregation through MORI IO KV Connector on AMD GPUs
+- 2026-07-15 vllm-project/vllm#48788 by @Fangzhou-Ai [merged] (COMMENTED 1) [ROCm][Perf][DSV4] Improve sparse decode reduction occupancy on gfx950
+- 2026-07-15 vllm-project/vllm#48687 by @andyxning [merged] (APPROVED 2, CHANGES_REQUESTED 1) [Core] drop duplicate VLLM_USE_DEEP_GEMM check
+- 2026-06-29 vllm-project/vllm#47017 by @JoursBleu [merged] (CHANGES_REQUESTED 1, APPROVED 1) [ROCm] Enable DeepSeek-V4 on gfx11
+- 2026-06-18 vllm-project/vllm#46005 by @littlecircle0730 [merged] (COMMENTED 3, APPROVED 1) [MM][CG] Support ViT full CUDA graph for DeepSeek-VL2
+- 2026-06-11 vllm-project/vllm#45254 by @qyYue1389 [merged] (COMMENTED 1, APPROVED 1) [MM][CG] Support ViT full CUDA graph for Ernie-4.5-VL image inference
+- 2026-06-06 vllm-project/vllm#44720 by @harsha20032020 [merged] (COMMENTED 1, APPROVED 1) [Doc] Document Qwen3.6 (dense + MoE) ViT CUDA graph support
+- 2026-06-03 vllm-project/vllm#44394 by @harsha20032020 [open] (COMMENTED 2) [MM][Perf] Add PaddleOCR-VL encoder CUDA graph support
+- 2026-05-25 vllm-project/vllm#43591 by @Soyaazz [merged] (COMMENTED 1, APPROVED 1) [MM][CG] Gemma3 Encoder CUDA Graph
+- 2026-05-21 vllm-project/vllm#43321 by @wdhongtw [merged] (APPROVED 1) Correcting the mock classes for MM GC tests
+- 2026-05-15 vllm-project/vllm#42785 by @YunzhuLu [merged] (COMMENTED 1) [MM][CG] Enable encoder CUDA Graph for MiniCPM-V
+- 2026-05-15 vllm-project/vllm-ascend#9205 by @nanxingMy [closed] (CHANGES_REQUESTED 1) [Attention][Feature] Add get_vit_attn_backend interface for NPU platform
+- 2026-05-11 vllm-project/vllm#42288 by @wdhongtw [merged] (APPROVED 1) Adjust design around encoder_cudagraph_forward
+- 2026-05-10 vllm-project/vllm#42224 by @Soyaazz [merged] (COMMENTED 1) [MM][CG] Enable encoder Cudagraph for Step3VL
+- 2026-05-07 vllm-project/vllm#41992 by @oguzhankir [merged] (COMMENTED 1, APPROVED 1) [MM][Perf][CG] Support ViT full CUDA graph for Kimi-VL
+- 2026-05-05 vllm-project/vllm#41759 by @oguzhankir [merged] (COMMENTED 1, APPROVED 1) [MM][Perf][CG] Support ViT full CUDA graph for InternVL
+- 2026-04-29 vllm-project/vllm#41234 by @Isotr0py [merged] (COMMENTED 1, APPROVED 1) [Multimodal] Simplify ViT CUDA graph interfaces
+- 2026-04-24 vllm-project/vllm#40830 by @johncalesp [merged] (COMMENTED 1) [MM][CG] Support ViT CG for Qwen2.5-VL
+- 2026-04-23 vllm-project/vllm#40660 by @? [merged] (COMMENTED 6, APPROVED 1) [MM][Perf][CG] Support ViT full cudagraphs for mllama4
+- 2026-04-22 vllm-project/vllm#40576 by @grYe99 [merged] (COMMENTED 2, APPROVED 1) [MM][Perf][CG] Support ViT full CUDA graph for glm4_1v image and video inference 
+- 2026-04-10 vllm-project/vllm#39538 by @mgoin [merged] (COMMENTED 1) [Kernel][UX] Add `--linear-backend` arg for linear kernel selection
+- 2026-03-28 vllm-project/vllm#38434 by @yiz-liu [merged] (APPROVED 1) [Fix] Improve ROCm detection in WSL environments
+- 2026-03-27 vllm-project/vllm#38330 by @hotTea123 [closed] (COMMENTED 1) [Core] Add score encoder cache manager
+- 2026-03-16 vllm-project/vllm#37181 by @kyuyeunk [merged] (COMMENTED 2) Add ability to replace oot ops when using lora
+- 2026-03-10 vllm-project/vllm#36647 by @ZJY0516 [merged] (COMMENTED 1) [GDN] add a config for gdn kernel selection
+- 2026-03-09 vllm-project/vllm#36500 by @Wangbei25 [closed] (COMMENTED 3) [PluggableLayer][MM] Add PluggableLayer for CustomQwen2Decoder
+- 2025-12-18 vllm-project/vllm-ascend#5151 by @Potabk [merged] (COMMENTED 1) [ModelRunner] Add hunyuan-vl basic support
+- 2025-12-01 vllm-project/vllm#29772 by @jiangkuaixue123 [closed] (COMMENTED 1) [Feature] AFD basic implemetation 
+- 2025-11-26 vllm-project/vllm-ascend#4476 by @shaopeng-666 [closed] (COMMENTED 1) fix qwen3vl ci error
+- 2025-11-05 vllm-project/vllm-ascend#3991 by @Meihan-chen [merged] (COMMENTED 2) [Doc] Add Qwen3-Omni-30B-A3B-Thinking Tutorials 
+- 2025-10-14 vllm-project/vllm-ascend#3447 by @chopper0126 [closed] (COMMENTED 1) [AFD]AFD implementation for dsv3
+- 2025-09-18 vllm-project/vllm#25162 by @Oliver-ss [closed] (COMMENTED 1) [Draft] AFD implementation for step3
+- 2025-09-16 vllm-project/vllm-ascend#2961 by @LookAround0301 [closed] (COMMENTED 1) support cp&sp
+- 2025-06-28 vllm-project/vllm-ascend#1493 by @ChenTaoyu-SJTU [merged] (COMMENTED 1) Add ModelRunner_prepare_inputs doc
+- 2025-06-09 vllm-project/vllm-ascend#1126 by @linfeng-yuan [closed] (COMMENTED 7) [docs] Update guidance on how to implement and register new models
+- 2025-04-30 vllm-project/vllm-ascend#735 by @wangxiyuan [merged] (COMMENTED 1) [Doc] Add release note for 0.7.3
+- 2025-04-22 vllm-project/vllm-ascend#613 by @wangxiyuan [closed] (COMMENTED 3) [Misc] format patch to make the code clear
+- 2025-03-21 vllm-project/vllm-ascend#369 by @wangxiyuan [merged] (COMMENTED 2) Update README and add collect_env info
+- 2025-03-20 vllm-project/vllm-ascend#368 by @zhangxinyuehfad [merged] (COMMENTED 6) [Doc]Add developer guide for using OpenCompass
+- 2025-03-12 vllm-project/vllm-ascend#311 by @xiemingda-1002 [merged] (COMMENTED 1) [Doc] Add Single NPU (Qwen2.5-VL-7B)
+- 2025-02-27 vllm-project/vllm#13991 by @JenZhao [merged] (COMMENTED 2) [Doc] V1 user guide
+- 2025-02-25 vllm-project/vllm-ascend#162 by @shink [merged] (COMMENTED 1) [CI] Add dependabot support and labeler workflow
