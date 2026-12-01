@@ -108,3 +108,7 @@ skills/                 Agent Skills（.claude/skills -> skills）
 
 **例外：个人数据。** `data/`、`output/`、`references/` 中仓库所有者的个人数据（简历内容、照片、联系方式、
 生成的 PDF 等）**不适用** Apache-2.0，保留所有权利，详见 [`PERSONAL_DATA_NOTICE.md`](PERSONAL_DATA_NOTICE.md)。
+
+## Star 历史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=cedar-ai-project/resume-auto-updater&type=Timeline)](https://www.star-history.com/#cedar-ai-project/resume-auto-updater&Timeline)
