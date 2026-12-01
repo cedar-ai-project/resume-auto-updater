@@ -15,7 +15,8 @@ meta:
 
 layout:
   density: 0
-  experience_notes: false   # 工作经历只显示一行，不显示 summary
+  experience_notes: false     # 工作经历不显示 summary（致力于……）
+  experience_duration: false  # 工作经历不显示时长
   sections: [summary, education, experience, skills, project_experience, projects]   # highlights 卡片已停用
 
 basics:
@@ -34,7 +35,7 @@ basics:
       - { icon: blog, text: "shen-shanshan.github.io", url: "https://shen-shanshan.github.io/" }
 
 summary: >-
-  现任 AMD ROCm 高级软件工程师（此前就职于华为昇腾），长期致力于为 GPU/NPU 构筑 vLLM 大模型推理开源软件生态。现为 *vLLM Maintainer*、*vLLM-Ascend Core Contributor*、*Inferact AMD-Kernels Maintainer* 及 *SemiAnalysis InferenceX Collaborator*，累计在 vllm-project 合入 #n[179] 个 PR。聚焦 AMD GPU 上 DeepSeek 等主流 LLM 的性能优化、多模态推理（ViT 执行优化）与硬件可移植性，擅长“Trace 定位 → RFC 拆分 → A/B 验证 → 公开 Benchmark 落地”的闭环交付。
+  现任 AMD ROCm 高级软件工程师（此前就职于华为昇腾），长期致力于为 GPU/NPU 构筑 vLLM 大模型推理开源软件生态。现为 *vLLM Maintainer*、*Inferact AMD-Kernels Maintainer* 及 *SemiAnalysis InferenceX Collaborator*，曾为 *vLLM-Ascend Core Contributor*，累计在 vllm-project 合入 #n[179] 个 PR。主要聚焦于 AMD GPU 上 DeepSeek 等主流 LLM 的性能优化、多模态推理（ViT 执行优化）与硬件可移植性。
 
 highlights:
   - { value: "179", label: "vLLM 社区合入 PR" }
@@ -69,10 +70,10 @@ experience:
                 *通算重叠*：实现 DPA+ETP 场景 Prefill 计算/通信 Dual-Batch Overlap 并修复多个 DBO 正确性问题，单层提速 #n[9.25%]，Agentic 回放吞吐提升 #n[6.97%]。
           - tag: KV Cache
             text: >-
-              *MORI-UMBP KV Cache 卸载全链路落地*：为 DeepSeek-V4-Pro / V4.1-Flash 实现 UMBP Standalone 模式（仅存压缩 KV、SWA 有界重放重建、TP 去重、兼容 DSpark MTP）。V4-Pro AgentX 输出吞吐提升 #n[14.4%]、TTFT P90 降低 #n[31.7%]；V4.1-Flash 在 KV 超出显存时吞吐提升 #n[46%]、TTFT P90 降低 #n[79%]，#n[93%] Prompt Token 从池中恢复且精度不变；并将配置落地到 SemiAnalysis InferenceX 公开 Benchmark #gh("SemiAnalysisAI/InferenceX#5036") 与 vLLM Recipes #gh("vllm-project/recipes#1254")，实现从代码到用户可复现部署的端到端交付。
+              *MORI-UMBP KV Cache 卸载全链路落地*：为 DeepSeek-V4-Pro / V4.1-Flash 实现 UMBP Standalone 模式（仅存压缩 KV、SWA 有界重放重建、TP 去重、兼容 DSpark MTP）。V4-Pro AgentX 输出吞吐提升 #n[14.4%]、TTFT P90 降低 #n[31.7%]；V4.1-Flash 在 KV 超出显存时吞吐提升 #n[46%]、TTFT P90 降低 #n[79%]，#n[93%] Prompt Token 从池中恢复且精度不变；并将配置落地到 SemiAnalysis InferenceX 公开 Benchmark #gh("SemiAnalysisAI/InferenceX#5036") 与 vLLM Recipes #gh("vllm-project/recipes#1254")。
           - tag: Kernel
             text: >-
-              *DeepSeek-V4.1-Flash 新特性*：基于 FlyDSL 自研 Batched MXFP8 GEMM 融合输出 Kernel，单 Kernel 提速 #n[9.7%–21.4%] 且结果 Bit-exact；将 MXFP8 输入量化融合进上游 Kernel，省去 3 次独立 Launch；为 AITER MegaMoE 支持动态 EPLB，DEP8 c512 下 P90 交互速率提升 #n[5.2%–6.4%]、单卡吞吐提升 #n[4.6%]；修复 EPLB 重排门控按层求和导致重排几乎全被跳过的缺陷，离线估算端到端吞吐提升由 #n[13.9%] 增至 #n[15.7%]。
+              *DeepSeek-V4.1-Flash 新特性*：基于 FlyDSL 自研 Batched MXFP8 GEMM 融合输出 Kernel，单 Kernel 提速 #n[9.7%–21.4%] 且结果 Bit-exact；将 MXFP8 输入量化融合进上游 Kernel，省去 3 次独立 Launch；为 AITER MegaMoE 支持动态 EPLB，DEP8 c512 下 P90 交互速率提升 #n[5.2%–6.4%]、单卡吞吐提升 #n[4.6%]。
           - tag: Infra
             hidden: true
             text: >-
@@ -82,7 +83,7 @@ experience:
               通过运行时插桩定位 DeepSeek-V4 高并发下偶发 GPU Memory Fault 的根因（AITER Paged-MQA 输出 NaN/Inf 致 Top-k 越界），先在 vLLM 侧止血、再推动 AITER 上游修复并移除临时防护；二分定位 main 分支 GSM8K 跌至 0 的精度崩溃，恢复至 #n[0.954]。
           - tag: Community
             text: >-
-              作为 *vLLM Maintainer* 及 Multimodal / Encoder CUDA Graph 模块 *CODEOWNER*，5 个月内 Review #n[189] 个 PR，其中 AMD/ROCm 相关 #n[148] 个（覆盖 56 位作者，已合入 138 个），覆盖 DeepSeek-V4、MiniMax-M3、Kimi-K3、PD 分离、ROCm CI 等方向，保障关键 PR 快速、高质量合入，并与 Inferact 合作推动社区与 AMD 硬件后端协同演进。
+              作为 *vLLM Maintainer* 及 Multimodal / Encoder CUDA Graph 模块 *CODEOWNER*，5 个月内 Review #n[189] 个 PR，其中 AMD/ROCm 相关 #n[148] 个（覆盖 56 位作者，已合入 138 个），保障关键 PR 快速、高质量合入，并与 Inferact 合作推动社区与 AMD 硬件后端协同演进。
 
   - org: 华为
     team: 昇腾计算
@@ -92,6 +93,8 @@ experience:
     summary: 致力于为昇腾 NPU 构筑高效易用的 LLM 推理开源软件生态
     projects:
       - name: vLLM 上游社区贡献
+        background: >-
+          为了持续构建华为在 vLLM 社区中的影响力与话语权，并保证社区后续发展和新合入特性满足对昇腾 NPU 的亲和性，持续参与 vLLM 项目的贡献与维护工作。
         items:
           - tag: Feature
             text: >-
@@ -100,12 +103,12 @@ experience:
               - >-
                 *Qwen3-VL 视频推理*：设计 Image/Video 双模态路由，首次为 ViT CUDA Graph 支持视频输入，ViT 平均延迟降低 #n[10%–20%]、P99 延迟降低 #n[60%–80%]；
               - >-
-                *DeepSeek-OCR*：设计 Dual-Path 独立图捕获与重放机制，支持单路径回退 Eager、无 Patch 时跳过 Local Path；无 Tiling 输入相比 Eager 平均延迟降低 #n[10%–20%]、P99 降低 #n[15%–30%]，有 Tiling 输入相比 Single-Path Graph 平均延迟再降 #n[1.64%–1.81%]；
-              - >-
-                持续维护：搭建 CI 端到端测试、完善设计文档、简化接口，并扩展至 Qwen3.5、Step3-VL 等模型。
+                *DeepSeek-OCR*：设计 Dual-Path 独立图捕获与重放机制，支持单路径回退 Eager、无 Patch 时跳过 Local Path；无 Tiling 输入相比 Eager 平均延迟降低 #n[10%–20%]、P99 降低 #n[15%–30%]；
           - tag: Feature
             text: >-
               *多硬件可扩展性*：将关键组件抽象到 Platform 接口层，系统性消除 CUDA 硬编码，为 CustomOp 多硬件分发奠定基础；将 ConvLayer、MMEncoderAttention、ApplyRotaryEmb 抽象为 CustomOp 并支持对象级启用，使 ViT 与 LLM 主干可使用不同算子后端；支持树外 Linear Method 注册。
+          # 已删减（2026-12-01）：多模态显存子条目——
+          # *显存*：校准推理引擎 Profiling 结果、优化 CANN 显存管理配置，解决多模态推理显存持续增长与偶发 OOM 问题（RFC #gh("vllm-project/vllm-ascend#6073")）。
           - tag: Feature
             hidden: true
             text: >-
@@ -125,9 +128,8 @@ experience:
                 *架构*：通过 CustomOp 注册昇腾算子并移除全部 VL 模型文件（RFC #gh("vllm-project/vllm-ascend#4084")），降低维护成本，其中 Qwen2.5-VL 迁移后 TTFT 降低 #n[24.76%]；
               - >-
                 *性能*：优化 FlashAttention 输入形状、用 BatchMatMulV2 加速卷积（#n[2.7×]）、Cos/Sin Cache、CPU 侧 seq_lens 缓存等，整体 TTFT 降低 #n[19.66%]、TPOT 降低 #n[9.69%]、吞吐提升 #n[4.64%]（RFC #gh("vllm-project/vllm-ascend#6071")）；
-              - >-
-                *显存*：校准推理引擎 Profiling 结果、优化 CANN 显存管理配置，解决多模态推理显存持续增长与偶发 OOM 问题（RFC #gh("vllm-project/vllm-ascend#6073")）。
           - tag: Feature
+            hidden: true
             text: >-
               负责 Structured Output 特性在昇腾上的适配与维护（RFC #gh("vllm-project/vllm-ascend#177")）。
           - tag: Community
@@ -190,7 +192,6 @@ education:
     degree: 硕士
     start: "2021.09"
     end: "2023.06"
-    note: 研究方向：无线通信 NAS 层安全
   - school: 北京交通大学
     college: 电子信息工程学院
     major: 通信工程

@@ -19,11 +19,13 @@ render it to a polished PDF that always fits in **2 pages**.
   shortens older experience and asks you before hiding low-impact items (nothing is deleted).
 - **Chinese by default**, English on request.
 - **PDF via [Typst](https://typst.app/)**: millisecond builds, good CJK typesetting, single binary.
+  The look (serif fonts, navy accents, ruled section titles, date column with a vertical rule)
+  follows the LaTeX [`resume`](https://github.com/liweitianux/resume) class by Weitian LI.
 
 ## Quick start
 
 ```bash
-# 1. Install Typst + fonts (Noto Sans SC, Font Awesome) into ./fonts
+# 1. Install Typst + fonts (IBM Plex Serif/Mono, Noto Serif SC, Font Awesome) into ./fonts
 bash scripts/setup.sh
 
 # 2. Install and log in to the GitHub CLI (needed for GitHub sync)

@@ -23,7 +23,7 @@ data/photo.jpg           # profile photo referenced by basics.photo
 data/inputs/             # reports / old resumes / notes the user hands over
 data/github/digest.md    # output of scripts/fetch_github.py (contributions.json = full raw data)
 template/resume.typ      # Typst template (reads the YAML directly)
-scripts/setup.sh         # installs Typst + fonts (Noto Sans SC, Font Awesome) into ./fonts
+scripts/setup.sh         # installs Typst + fonts (IBM Plex Serif/Mono, Noto Serif SC, Font Awesome) into ./fonts
 scripts/fetch_github.py  # gh CLI -> data/github/
 scripts/build.py         # YAML -> PDF in output/, auto-fits the page limit
 skills/                  # agent skills (.claude/skills is a symlink to it)
@@ -58,7 +58,7 @@ Every workflow ends with a build: `python3 scripts/build.py` (add `--preview` an
 - **Recency weighting**: the current job gets the most detail (projects, sub-bullets); each older job
   gets progressively shorter; jobs older than ~5 years collapse to one or two lines.
 - **Readability over density**: don't squeeze line spacing to fit more. The template's density
-  presets keep leading ≥ 0.74em; if content still overflows, trim content instead.
+  presets keep leading ≥ 0.72em; if content still overflows, trim content instead.
 - **Summary** (`summary`, top of the resume): one paragraph — current role, open-source roles
   (Maintainer / Core Contributor / Collaborator of named projects), headline contribution numbers
   (e.g. merged PRs), focus areas, way of working. Refresh the numbers from `data/github/digest.md`

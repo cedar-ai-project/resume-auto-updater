@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Install everything needed to build resumes:
 #   - Typst (PDF typesetting engine)        -> /usr/local/bin or ~/.local/bin
-#   - Noto Sans SC (CJK + Latin text font)  -> ./fonts
+#   - IBM Plex Serif / Mono (Latin text)    -> ./fonts
+#   - Noto Serif SC (CJK text)              -> ./fonts
 #   - Font Awesome Free (icons)             -> ./fonts
+# The font choice follows the LaTeX `resume` class by Weitian LI.
 # Each step is skipped if already done. Re-run safely at any time.
 set -euo pipefail
 
@@ -11,7 +13,9 @@ FONT_DIR="$ROOT/fonts"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-NOTO_URL="https://github.com/notofonts/noto-cjk/releases/download/Sans2.004/18_NotoSansSC.zip"
+NOTO_URL="https://github.com/notofonts/noto-cjk/releases/download/Serif2.003/14_NotoSerifSC.zip"
+PLEX_SERIF_URL="https://github.com/IBM/plex/releases/download/%40ibm/plex-serif%402.0.0/ibm-plex-serif.zip"
+PLEX_MONO_URL="https://github.com/IBM/plex/releases/download/%40ibm/plex-mono%402.5.0/ibm-plex-mono.zip"
 FA_VERSION="7.3.1"
 FA_URL="https://github.com/FortAwesome/Font-Awesome/releases/download/${FA_VERSION}/fontawesome-free-${FA_VERSION}-desktop.zip"
 
@@ -40,17 +44,32 @@ fi
 
 mkdir -p "$FONT_DIR"
 
-# ---------------------------------------------------------------- Noto Sans SC
-if ls "$FONT_DIR"/NotoSansSC-*.otf >/dev/null 2>&1; then
-  log "Noto Sans SC already present"
+# ---------------------------------------------------------------- Noto Serif SC
+if ls "$FONT_DIR"/NotoSerifSC-*.otf >/dev/null 2>&1; then
+  log "Noto Serif SC already present"
 else
-  log "downloading Noto Sans SC (~50MB)"
+  log "downloading Noto Serif SC (~70MB)"
   curl -fsSL -o "$TMP/noto.zip" "$NOTO_URL"
   unzip -q -o "$TMP/noto.zip" -d "$TMP/noto"
-  for w in Light Regular Medium Bold; do
-    find "$TMP/noto" -name "NotoSansSC-${w}.otf" -exec cp {} "$FONT_DIR/" \;
+  for w in Regular Medium SemiBold Bold; do
+    find "$TMP/noto" -name "NotoSerifSC-${w}.otf" -exec cp {} "$FONT_DIR/" \;
   done
 fi
+
+# ---------------------------------------------------------------- IBM Plex Serif / Mono
+for fam in Serif Mono; do
+  if ls "$FONT_DIR"/IBMPlex${fam}-*.otf >/dev/null 2>&1; then
+    log "IBM Plex ${fam} already present"
+  else
+    log "downloading IBM Plex ${fam}"
+    url_var="PLEX_$(echo "$fam" | tr '[:lower:]' '[:upper:]')_URL"
+    curl -fsSL -o "$TMP/plex-${fam}.zip" "${!url_var}"
+    unzip -q -o "$TMP/plex-${fam}.zip" -d "$TMP/plex-${fam}"
+    for w in Regular Italic Medium SemiBold Bold BoldItalic; do
+      find "$TMP/plex-${fam}" -path "*otf*" -name "IBMPlex${fam}-${w}.otf" -exec cp {} "$FONT_DIR/" \;
+    done
+  fi
+done
 
 # ---------------------------------------------------------------- Font Awesome
 if ls "$FONT_DIR"/Font*Awesome*.otf >/dev/null 2>&1; then
