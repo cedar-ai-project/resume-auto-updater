@@ -104,4 +104,7 @@ skills/                 Agent Skills（.claude/skills -> skills）
 
 ## 许可证
 
-[Apache-2.0](LICENSE)
+代码和文档采用 [Apache-2.0](LICENSE) 授权。你用本工具生成的简历归你所有。
+
+**例外：个人数据。** `data/`、`output/`、`references/` 中仓库所有者的个人数据（简历内容、照片、联系方式、
+生成的 PDF 等）**不适用** Apache-2.0，保留所有权利，详见 [`PERSONAL_DATA_NOTICE.md`](PERSONAL_DATA_NOTICE.md)。
