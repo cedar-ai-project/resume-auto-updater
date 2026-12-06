@@ -303,19 +303,19 @@
   }
 }
 
-// Project title on the left, dates on the right; then background and work as › items.
+// Title row like the timeline rows: org • team on the left, project name centered, dates right.
+// Then background and work as › items.
 #let project(e, p, first: false) = {
   // Default block spacing + top padding: text frames end at the last baseline.
   block(inset: (top: if first { 0pt } else { sp(0.7em) }), below: P.leading, sticky: true, grid(
-    columns: (1fr, auto),
+    columns: (1fr, auto, 1fr),
     column-gutter: 1em,
-    align: (left + bottom, right + bottom),
+    align: (left + bottom, center + bottom, right + bottom),
     text(weight: "bold", fill: theme.emph, {
       md(e.org)
-      if "team" in e { " / " + md(e.team) }
-      bullet-sep
-      md(p.name)
+      if "team" in e { bullet-sep; md(e.team) }
     }),
+    text(weight: "bold", fill: theme.emph, md(p.name)),
     date-range(p.at("start", default: e.start), p.at("end", default: e.end)),
   ))
   let items = visible(p.at("items", default: ()))
