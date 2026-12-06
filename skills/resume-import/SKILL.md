@@ -11,6 +11,10 @@ description: Extract work history from an existing resume (LaTeX, PDF, Word, Mar
 > current directory is not such a checkout, ask the user where it is, or clone it with
 > `git clone https://github.com/cedar-ai-project/resume-auto-updater` and `cd` into it first.
 
+**Step 0 — environment.** Run `bash scripts/setup.sh --check` first. If it reports anything
+`MISSING` (new machine, rebuilt container), follow the `resume-env-setup` skill
+(`skills/resume-env-setup/SKILL.md`) to install it, then continue here.
+
 Follow the content rules in `AGENTS.md`.
 
 ## 1. Read the old resume

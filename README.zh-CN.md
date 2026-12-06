@@ -22,8 +22,8 @@
 ## 快速开始
 
 ```bash
-# 1. 安装 Typst 和字体（IBM Plex Serif/Mono、Noto Serif SC、Font Awesome）到 ./fonts
-bash scripts/setup.sh
+# 1. 安装 PyYAML、Typst 和字体（IBM Plex Serif/Mono、Noto Serif SC、Font Awesome）到 ./fonts
+bash scripts/setup.sh            # `bash scripts/setup.sh --check` 只检查缺什么，不安装
 
 # 2. 安装并登录 GitHub CLI（GitHub 同步需要）
 #    https://cli.github.com/
@@ -65,6 +65,7 @@ npx skills add cedar-ai-project/resume-auto-updater --skill resume-github-sync
 
 | Skill | 作用 |
 |---|---|
+| `resume-env-setup` | 新机器环境准备：检查并安装 Python 依赖、Typst、字体和 GitHub CLI。其他 skill 会先运行它的检查，缺东西时自动调用它 |
 | `resume-github-sync` | 从 GitHub 拉取已合入的 PR / Review / RFC，总结为可量化的工作成果 |
 | `resume-from-report` | 把周报、月报和年度自评整理为简历条目 |
 | `resume-import` | 把旧简历（LaTeX / PDF / Word / Markdown）转换为本项目的 YAML |
@@ -77,7 +78,7 @@ npx skills add cedar-ai-project/resume-auto-updater --skill resume-github-sync
 
 | 命令 | 作用 |
 |---|---|
-| `bash scripts/setup.sh` | 安装 Typst 和字体（可重复执行） |
+| `bash scripts/setup.sh [--check]` | 安装 PyYAML、Typst 和字体（可重复执行）；`--check` 只报告状态，缺少必需项时退出码为 1 |
 | `python3 scripts/fetch_github.py [--since YYYY-MM-DD] [--user LOGIN]` | 拉取贡献数据到 `data/github/`（`digest.md` + `contributions.json`） |
 | `python3 scripts/build.py [--lang en] [--preview] [--max-pages N] [--density 0-6]` | 渲染 PDF 并自动适配页数；内容仍需精简时退出码为 2 |
 

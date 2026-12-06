@@ -23,7 +23,7 @@ data/photo.jpg           # profile photo referenced by basics.photo
 data/inputs/             # reports / old resumes / notes the user hands over
 data/github/digest.md    # output of scripts/fetch_github.py (contributions.json = full raw data)
 template/resume.typ      # Typst template (reads the YAML directly)
-scripts/setup.sh         # installs Typst + fonts (IBM Plex Serif/Mono, Noto Serif SC, Font Awesome) into ./fonts
+scripts/setup.sh         # installs PyYAML, Typst and fonts (IBM Plex, Noto Serif SC, Font Awesome); `--check` only reports
 scripts/fetch_github.py  # gh CLI -> data/github/
 scripts/build.py         # YAML -> PDF in output/, auto-fits the page limit
 skills/                  # agent skills (.claude/skills is a symlink to it)
@@ -33,10 +33,14 @@ skills/                  # agent skills (.claude/skills is a symlink to it)
 
 | User intent | Playbook |
 |---|---|
+| New machine / "set up the resume tool" (also: any `setup.sh --check` failure) | `skills/resume-env-setup/SKILL.md` |
 | "Pull my GitHub PRs/reviews and update my resume" | `skills/resume-github-sync/SKILL.md` |
 | "Here is my weekly/monthly report, add it to my resume" | `skills/resume-from-report/SKILL.md` |
 | "Here is my old resume, build a new one from it" | `skills/resume-import/SKILL.md` |
 | "Build / regenerate / translate my resume" | `skills/resume-build/SKILL.md` |
+
+Every workflow starts with `bash scripts/setup.sh --check`; if anything is missing, run the
+`resume-env-setup` playbook first (it installs Typst, fonts and PyYAML, and guides the GitHub CLI login).
 
 Every workflow ends with a build: `python3 scripts/build.py` (add `--preview` and inspect the PNGs).
 

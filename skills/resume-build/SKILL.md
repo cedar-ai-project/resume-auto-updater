@@ -11,9 +11,13 @@ description: Render the resume YAML to PDF with Typst, enforce the page limit (d
 > current directory is not such a checkout, ask the user where it is, or clone it with
 > `git clone https://github.com/cedar-ai-project/resume-auto-updater` and `cd` into it first.
 
-## 1. Setup (first run only)
+**Step 0 — environment.** Run `bash scripts/setup.sh --check` first. If it reports anything
+`MISSING` (new machine, rebuilt container), follow the `resume-env-setup` skill
+(`skills/resume-env-setup/SKILL.md`) to install it, then continue here.
 
-`bash scripts/setup.sh` installs Typst and downloads fonts into `fonts/`. Safe to re-run.
+## 1. Setup
+
+Covered by Step 0 above (`resume-env-setup` installs Typst and the fonts).
 
 ## 2. Pick the language
 

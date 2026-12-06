@@ -11,13 +11,17 @@ description: Pull the user's merged GitHub PRs, PR reviews and RFC issues with t
 > current directory is not such a checkout, ask the user where it is, or clone it with
 > `git clone https://github.com/cedar-ai-project/resume-auto-updater` and `cd` into it first.
 
+**Step 0 — environment.** Run `bash scripts/setup.sh --check` first. If it reports anything
+`MISSING` (new machine, rebuilt container), follow the `resume-env-setup` skill
+(`skills/resume-env-setup/SKILL.md`) to install it, then continue here.
+
 Follow the content rules in `AGENTS.md`.
 
 ## 1. Preconditions
 
-- `gh auth status` must succeed. If `gh` is missing, point the user to https://cli.github.com/;
-  if not logged in, ask them to run `! gh auth login` (interactive, they must do it themselves).
-- `typst` and `fonts/` present, otherwise run `bash scripts/setup.sh`.
+- `gh auth status` must succeed (the `--check` output shows it). If `gh` is missing or not logged
+  in, follow step 4 of `resume-env-setup`; the login itself must be done by the user
+  (`! gh auth login`).
 
 ## 2. Fetch
 

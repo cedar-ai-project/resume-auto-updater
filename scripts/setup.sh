@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # Install everything needed to build resumes:
+#   - PyYAML (used by scripts/build.py)     -> pip --user, if missing
 #   - Typst (PDF typesetting engine)        -> /usr/local/bin or ~/.local/bin
 #   - IBM Plex Serif / Mono (Latin text)    -> ./fonts
 #   - Noto Serif SC (CJK text)              -> ./fonts
 #   - Font Awesome Free (icons)             -> ./fonts
 # The font choice follows the LaTeX `resume` class by Weitian LI.
 # Each step is skipped if already done. Re-run safely at any time.
+#
+# Usage:
+#   bash scripts/setup.sh           install whatever is missing
+#   bash scripts/setup.sh --check   only report status; exit 1 if something needed to build is missing
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -20,6 +25,49 @@ FA_VERSION="7.3.1"
 FA_URL="https://github.com/FortAwesome/Font-Awesome/releases/download/${FA_VERSION}/fontawesome-free-${FA_VERSION}-desktop.zip"
 
 log() { printf '\033[1;34m[setup]\033[0m %s\n' "$*"; }
+fail() { printf '\033[1;31m[setup]\033[0m %s\n' "$*" >&2; exit 1; }
+
+have_fonts() { ls "$FONT_DIR"/$1 >/dev/null 2>&1; }
+
+# ---------------------------------------------------------------- --check
+if [[ "${1:-}" == "--check" ]]; then
+  missing=0
+  check() {  # check <name> <required: yes|no> <command...>
+    local name="$1" required="$2"; shift 2
+    if "$@" >/dev/null 2>&1; then printf '  ok       %s\n' "$name"
+    elif [[ "$required" == yes ]]; then printf '  MISSING  %s\n' "$name"; missing=1
+    else printf '  missing  %s (optional)\n' "$name"
+    fi
+  }
+  echo "Build requirements:"
+  check "python3"                      yes command -v python3
+  check "PyYAML"                       yes python3 -c "import yaml"
+  check "curl / unzip / tar"           yes bash -c "command -v curl && command -v unzip && command -v tar"
+  check "typst"                        yes command -v typst
+  check "font: Noto Serif SC"          yes have_fonts "NotoSerifSC-*.otf"
+  check "font: IBM Plex Serif"         yes have_fonts "IBMPlexSerif-*.otf"
+  check "font: IBM Plex Mono"          yes have_fonts "IBMPlexMono-*.otf"
+  check "font: Font Awesome"           yes have_fonts "Font*Awesome*.otf"
+  echo "GitHub sync (resume-github-sync only):"
+  check "gh (GitHub CLI)"              no  command -v gh
+  check "gh logged in (gh auth login)" no  gh auth status
+  exit "$missing"
+fi
+
+# ---------------------------------------------------------------- prerequisites
+for cmd in python3 curl unzip tar; do
+  command -v "$cmd" >/dev/null 2>&1 || fail "'$cmd' is required. Install it with your package manager (e.g. apt install $cmd / brew install $cmd)."
+done
+
+# ---------------------------------------------------------------- PyYAML
+if python3 -c "import yaml" >/dev/null 2>&1; then
+  log "PyYAML already installed"
+else
+  log "installing PyYAML"
+  python3 -m pip install --user pyyaml >/dev/null 2>&1 \
+    || python3 -m pip install --user --break-system-packages pyyaml >/dev/null 2>&1 \
+    || fail "could not install PyYAML; install it manually (pip install pyyaml / apt install python3-yaml)"
+fi
 
 # ---------------------------------------------------------------- Typst
 if command -v typst >/dev/null 2>&1; then
@@ -45,7 +93,7 @@ fi
 mkdir -p "$FONT_DIR"
 
 # ---------------------------------------------------------------- Noto Serif SC
-if ls "$FONT_DIR"/NotoSerifSC-*.otf >/dev/null 2>&1; then
+if have_fonts "NotoSerifSC-*.otf"; then
   log "Noto Serif SC already present"
 else
   log "downloading Noto Serif SC (~70MB)"
@@ -58,7 +106,7 @@ fi
 
 # ---------------------------------------------------------------- IBM Plex Serif / Mono
 for fam in Serif Mono; do
-  if ls "$FONT_DIR"/IBMPlex${fam}-*.otf >/dev/null 2>&1; then
+  if have_fonts "IBMPlex${fam}-*.otf"; then
     log "IBM Plex ${fam} already present"
   else
     log "downloading IBM Plex ${fam}"
@@ -72,7 +120,7 @@ for fam in Serif Mono; do
 done
 
 # ---------------------------------------------------------------- Font Awesome
-if ls "$FONT_DIR"/Font*Awesome*.otf >/dev/null 2>&1; then
+if have_fonts "Font*Awesome*.otf"; then
   log "Font Awesome already present"
 else
   log "downloading Font Awesome Free ${FA_VERSION}"

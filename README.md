@@ -25,8 +25,8 @@ render it to a polished PDF that always fits in **2 pages**.
 ## Quick start
 
 ```bash
-# 1. Install Typst + fonts (IBM Plex Serif/Mono, Noto Serif SC, Font Awesome) into ./fonts
-bash scripts/setup.sh
+# 1. Install PyYAML, Typst and fonts (IBM Plex Serif/Mono, Noto Serif SC, Font Awesome) into ./fonts
+bash scripts/setup.sh            # `bash scripts/setup.sh --check` only reports what is missing
 
 # 2. Install and log in to the GitHub CLI (needed for GitHub sync)
 #    https://cli.github.com/
@@ -68,6 +68,7 @@ npx skills add cedar-ai-project/resume-auto-updater --skill resume-github-sync
 
 | Skill | Purpose |
 |---|---|
+| `resume-env-setup` | Prepare a new machine: check and install Python deps, Typst, fonts and the GitHub CLI. Other skills run its check first and call it automatically when something is missing |
 | `resume-github-sync` | Pull merged PRs / reviews / RFCs from GitHub and turn them into quantified achievements |
 | `resume-from-report` | Turn weekly / monthly reports and self-reviews into resume bullets |
 | `resume-import` | Convert an old resume (LaTeX / PDF / Word / Markdown) into this project's YAML |
@@ -81,7 +82,7 @@ up automatically (`.claude/skills` links to `skills/`), no installation needed.
 
 | Command | Purpose |
 |---|---|
-| `bash scripts/setup.sh` | Install Typst and fonts (idempotent) |
+| `bash scripts/setup.sh [--check]` | Install PyYAML, Typst and fonts (idempotent); `--check` only reports status, exit 1 if something is missing |
 | `python3 scripts/fetch_github.py [--since YYYY-MM-DD] [--user LOGIN]` | Fetch contributions to `data/github/` (`digest.md` + `contributions.json`) |
 | `python3 scripts/build.py [--lang en] [--preview] [--max-pages N] [--density 0-6]` | Render PDF, auto-fit page limit; exits 2 if content must be trimmed |
 
