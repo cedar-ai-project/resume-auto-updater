@@ -1,7 +1,7 @@
 // Resume template. Renders a resume YAML file (see data/resume.zh.yaml) to PDF.
 // The look follows the LaTeX `resume` class by Weitian LI
-// (https://github.com/liweitianux/resume): IBM Plex Serif + Noto Serif SC, navy accents,
-// ruled section titles, and a right-aligned date column separated by a vertical rule.
+// (https://github.com/liweitianux/resume): IBM Plex Serif + Noto Serif SC, navy accents and
+// ruled section titles; entries are single lines with dates aligned right.
 //
 // Usually invoked through scripts/build.py, which passes:
 //   --input data=<root-relative path to the YAML file>   e.g. /data/resume.zh.yaml
@@ -238,59 +238,47 @@
   )
 }
 
-// The class's abstract: a paragraph with a 2em first-line indent in Chinese.
-#let summary(s) = if type(s) == str {
-  par(first-line-indent: (amount: if lang == "zh" { 2em } else { 0em }, all: true), md(s))
-} else { list(..visible(s).map(md)) }
+// Summary paragraph, flush left (no first-line indent).
+#let summary(s) = if type(s) == str { par(md(s)) } else { list(..visible(s).map(md)) }
 
-// Right-aligned date column + vertical rule + content, like the class's tabular environments.
-#let date-col = if lang == "zh" { 5.2em } else { 7.6em }
-#let entries(rows, rule: true, row-gap: 0.35em, first-col: date-col) = grid(
-  columns: (first-col, 1fr),
-  column-gutter: 0pt,
-  inset: (x: 0.6em, y: 0pt),
+#let date-range(start, end) = fmt-date(start) + " – " + fmt-date(end)
+#let bullet-sep = h(0.4em) + sym.bullet + h(0.4em)
+
+// One-line timeline rows (education / work): name on the left, detail centered, dates on the right.
+// (1fr, auto, 1fr) keeps the middle column centered on the page.
+#let timeline(rows) = grid(
+  columns: (1fr, auto, 1fr),
+  column-gutter: 1em,
   // Cell frames end at the last baseline, so the gutter must exceed the leading.
-  row-gutter: P.leading + sp(row-gap),
-  align: (right + top, left + top),
-  ..if rule { (grid.vline(x: 1, stroke: 0.4pt + theme.rule),) } else { () },
+  row-gutter: P.leading + sp(0.35em),
+  align: (left + bottom, center + bottom, right + bottom),
   ..rows.flatten(),
 )
-// End date above start date, as in the class.
-#let dates(start, end) = {
-  fmt-date(end)
-  linebreak()
-  fmt-date(start)
-}
-#let bullet-sep = h(0.4em) + sym.bullet + h(0.4em)
 
 #let experience-row(e) = {
   let d = duration(e.start, e.end)
   let show-d = layout.at("experience_duration", default: true) and d != none
-  let line2 = (
-    if "role" in e { md(e.role) },
-    if "summary" in e and layout.at("experience_notes", default: true) { md(e.summary) },
-  )
   (
-    dates(e.start, e.end),
     {
       text(weight: "bold", md(e.org))
       if "team" in e { bullet-sep; text(weight: "bold", md(e.team)) }
       if show-d { if lang == "zh" [（#d）] else [ (#d)] }
-      linebreak()
-      line2.filter(x => x != none).join(bullet-sep)
     },
+    (
+      if "role" in e { md(e.role) },
+      if "summary" in e and layout.at("experience_notes", default: true) { md(e.summary) },
+    ).filter(x => x != none).join(bullet-sep),
+    date-range(e.start, e.end),
   )
 }
 
 #let education-row(ed) = (
-  dates(ed.start, ed.end),
   {
     text(weight: "bold", md(ed.school))
     if "college" in ed { bullet-sep; md(ed.college) }
-    linebreak()
-    ("major", "degree").filter(k => k in ed).map(k => md(ed.at(k))).join(bullet-sep)
-    if "note" in ed { linebreak(); text(fill: theme.muted, md(ed.note)) }
   },
+  ("major", "degree").filter(k => k in ed).map(k => md(ed.at(k))).join(bullet-sep),
+  date-range(ed.start, ed.end),
 )
 
 #let label(body) = text(weight: "bold", fill: theme.emph, body)
@@ -307,35 +295,53 @@
     md(d)
   }
 }
-// The first item continues the "主要工作：" line; later items start new blocks.
+// "主要工作：" on its own line, then one block per item.
 #let work-items(items) = {
   label(L.work)
   for (i, it) in items.enumerate() {
-    if i == 0 { work-item-body(it) } else { block(above: P.leading + sp(0.3em), below: 0pt, work-item-body(it)) }
+    block(above: if i == 0 { P.leading } else { P.leading + sp(0.3em) }, below: 0pt, work-item-body(it))
   }
 }
 
-#let project-row(e, p) = (
-  dates(p.at("start", default: e.start), p.at("end", default: e.end)),
-  {
-    block(below: P.leading, sticky: true, text(weight: "bold", fill: theme.emph, {
+// Project title on the left, dates on the right; then background and work as › items.
+#let project(e, p, first: false) = {
+  // Default block spacing + top padding: text frames end at the last baseline.
+  block(inset: (top: if first { 0pt } else { sp(0.7em) }), below: P.leading, sticky: true, grid(
+    columns: (1fr, auto),
+    column-gutter: 1em,
+    align: (left + bottom, right + bottom),
+    text(weight: "bold", fill: theme.emph, {
       md(e.org)
       if "team" in e { " / " + md(e.team) }
       bullet-sep
       md(p.name)
-    }))
-    let items = visible(p.at("items", default: ()))
-    let parts = ()
-    if "background" in p { parts.push({ label(L.background); md(p.background) }) }
-    if items.len() > 0 { parts.push(work-items(items)) }
-    list(..parts)
-  },
-)
+    }),
+    date-range(p.at("start", default: e.start), p.at("end", default: e.end)),
+  ))
+  let items = visible(p.at("items", default: ()))
+  let parts = ()
+  if "background" in p { parts.push({ label(L.background); md(p.background) }) }
+  if items.len() > 0 { parts.push(work-items(items)) }
+  list(..parts)
+}
 
-// Label column sized to the longest label so labels like "工具 & AI" never wrap.
-#let skills(items) = entries(
-  visible(items).map(s => (text(weight: "bold", md(s.label)), md(s.text))),
-  rule: false, row-gap: 0.2em, first-col: auto,
+#let project-experience() = {
+  let first = true
+  for e in visible(cv.experience) {
+    for p in visible(e.at("projects", default: ())) {
+      project(e, p, first: first)
+      first = false
+    }
+  }
+}
+
+// Bold label column sized to the longest label (so "工具 & AI" never wraps), text on the right.
+#let skills(items) = grid(
+  columns: (auto, 1fr),
+  column-gutter: 1em,
+  row-gutter: P.leading + sp(0.2em),
+  align: (right + top, left + top),
+  ..visible(items).map(s => (text(weight: "bold", md(s.label)), md(s.text))).flatten(),
 )
 
 #let projects(items) = list(..visible(items).map(pr => {
@@ -347,21 +353,13 @@
 
 #let awards(items) = list(..visible(items).map(md))
 
-#let project-rows() = {
-  let rows = ()
-  for e in visible(cv.experience) {
-    for p in visible(e.at("projects", default: ())) { rows.push(project-row(e, p)) }
-  }
-  rows
-}
-
 #let renderers = (
   highlights: () => highlights(cv.highlights),
   summary: () => summary(cv.summary),
-  experience: () => entries(visible(cv.experience).map(experience-row)),
-  project_experience: () => entries(project-rows(), row-gap: 0.7em),
+  experience: () => timeline(visible(cv.experience).map(experience-row)),
+  project_experience: () => project-experience(),
   skills: () => skills(cv.skills),
-  education: () => entries(visible(cv.education).map(education-row)),
+  education: () => timeline(visible(cv.education).map(education-row)),
   projects: () => projects(cv.projects),
   awards: () => awards(cv.awards),
 )

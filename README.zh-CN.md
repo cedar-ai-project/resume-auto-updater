@@ -16,7 +16,7 @@
   先征求你的确认（内容不会被删除）。
 - **默认生成中文版**，明确要求时生成英文版。
 - **基于 [Typst](https://typst.app/) 生成 PDF**：毫秒级编译、中文排版效果好、单个二进制即可运行。
-  版式风格（衬线字体、深蓝配色、带横线的章节标题、带竖线的日期栏）参考了 Weitian LI 的 LaTeX
+  版式风格（衬线字体、深蓝配色、带横线的章节标题）参考了 Weitian LI 的 LaTeX
   [`resume`](https://github.com/liweitianux/resume) 模板。
 
 ## 快速开始
