@@ -7,9 +7,7 @@ meta:
   updated: "2026-12-06"
   page_limit: 2
   sources:
-    - references/my_resume_20261006.tex
-    - references/2026_h2_amd_annual_self_review_zh.md
-    - references/links.md
+    - 旧简历 my_resume_20261006.tex、2026 H2 AMD 年度自评、个人链接（内容已并入本文件，原文件已删除）
     - ../profile/src/data (开源身份、个人项目)
     - data/github/digest.md (fetched 2026-12-06)
 

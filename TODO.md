@@ -9,7 +9,7 @@
   - Candidate variants: classic navy (current), minimal monochrome, warm accent, two-column sidebar.
 - [ ] **不公开个人数据 + 使用虚拟人物用于样例** / Keep personal data out of git, ship a fictional sample
   - Move the real resume, photo, reports and generated PDFs to a git-ignored location
-    (e.g. `data/` ignored, `examples/` committed), and remove `references/` from history if needed.
+    (e.g. `data/` ignored, `examples/` committed), and purge them from git history.
     Until then, `PERSONAL_DATA_NOTICE.md` keeps all rights reserved on that data.
   - Add `examples/resume.zh.yaml` + `examples/resume.en.yaml` for a fictional open-source developer,
     plus a placeholder avatar, and a rendered sample PDF/PNG for the README.

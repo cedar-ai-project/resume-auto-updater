@@ -115,7 +115,7 @@ See [`TODO.md`](TODO.md). Next up: multiple themes (colors and styles).
 The code and documentation are licensed under [Apache-2.0](LICENSE). Resumes you generate with the
 tool are yours.
 
-**Exception: personal data.** The owner's personal data in `data/`, `output/` and `references/`
+**Exception: personal data.** The owner's personal data in `data/` and `output/`
 (resume content, photo, contact details, generated PDFs) is **not** covered by Apache-2.0. All rights
 reserved; see [`PERSONAL_DATA_NOTICE.md`](PERSONAL_DATA_NOTICE.md).
 
