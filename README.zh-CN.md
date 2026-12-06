@@ -19,6 +19,23 @@
   版式风格（衬线字体、深蓝配色、带横线的章节标题）参考了 Weitian LI 的 LaTeX
   [`resume`](https://github.com/liweitianux/resume) 模板。
 
+## 简历样例
+
+下面是本项目根据维护者的真实数据（GitHub PR 与 Review、年度工作自评、旧版 LaTeX 简历）生成的 2 页中文简历。
+默认主题：衬线字体、深蓝配色、量化成果高亮。
+
+<!-- 占位：把截图放到 docs/images/resume-sample-1.png 和 docs/images/resume-sample-2.png -->
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/resume-sample-1.png" alt="简历样例第 1 页"></td>
+    <td width="50%"><img src="docs/images/resume-sample-2.png" alt="简历样例第 2 页"></td>
+  </tr>
+  <tr>
+    <td align="center">第 1 页</td>
+    <td align="center">第 2 页</td>
+  </tr>
+</table>
+
 ## 快速开始
 
 ```bash
@@ -93,6 +110,7 @@ template/resume.typ     Typst 模板
 scripts/                安装、GitHub 拉取、构建脚本
 output/                 生成的 PDF（output/preview/ 下为 PNG 预览）
 skills/                 Agent Skills（.claude/skills -> skills）
+docs/images/            README 用图（简历样例截图）
 ```
 
 ## 简历数据格式
