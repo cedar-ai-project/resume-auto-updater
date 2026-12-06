@@ -1,17 +1,17 @@
 # GitHub contributions digest: @shen-shanshan
 
-- Window: 2021-07-26 .. 2026-12-01  (generated 2026-12-01T11:30:58)
+- Window: 2021-07-26 .. 2026-12-06  (generated 2026-12-06T12:59:43)
 - Full data (PR bodies etc.): `contributions.json` next to this file
 
 ## Stats
 
-- Merged PRs: **195** (+33857 / -24040 lines)
-- By org: vllm-project 179, cosdt 7, 2noise 2, Inferact 2, ggml-org 1, Ascend 1, ray-project 1, SemiAnalysisAI 1, opensourceways 1
-- By repo: vllm-project/vllm-ascend 111, vllm-project/vllm 67, cosdt/vllm-ascend 7, 2noise/ChatTTS 2, Inferact/amd-kernels 2, ggml-org/llama.cpp 1, Ascend/docs 1, ray-project/ray 1, vllm-project/recipes 1, SemiAnalysisAI/InferenceX 1, opensourceways/agent-skills 1
-- By year: 2024: 5, 2025: 126, 2026: 64
-- Title tags: [Doc] 39, [Bugfix] 38, [MM] 33, [Misc] 28, [ROCm] 22, [Perf] 21, [V1] 14, [V0 Deprecation] 12, [Structured Output] 11, [0.7.3] 9, [Refactor] 8, [CustomOp] 7, [Model] 7, [CG] 7, [ModelRunner] 6, [CI] 4, [Platform] 4, [Tool] 4, [DSv4.1] 3, [Patch] 2, [v0.9.1] 2, [0.9.1] 2, [Spec Decode] 2, [Core] 2, [AMD] 2
-- PRs reviewed (others' PRs): **226** (195 merged, 106 distinct authors); 319 review submissions (COMMENTED 126, APPROVED 184, CHANGES_REQUESTED 9); 184 inline comments
-- Reviews by repo: vllm-project/vllm 206, vllm-project/vllm-ascend 14, vllm-project/recipes 6
+- Merged PRs: **201** (+36294 / -24262 lines)
+- By org: vllm-project 183, cosdt 7, Inferact 4, 2noise 2, ggml-org 1, Ascend 1, ray-project 1, SemiAnalysisAI 1, opensourceways 1
+- By repo: vllm-project/vllm-ascend 111, vllm-project/vllm 71, cosdt/vllm-ascend 7, Inferact/amd-kernels 4, 2noise/ChatTTS 2, ggml-org/llama.cpp 1, Ascend/docs 1, ray-project/ray 1, vllm-project/recipes 1, SemiAnalysisAI/InferenceX 1, opensourceways/agent-skills 1
+- By year: 2024: 5, 2025: 126, 2026: 70
+- Title tags: [Doc] 39, [Bugfix] 39, [MM] 33, [Misc] 28, [ROCm] 26, [Perf] 24, [V1] 14, [V0 Deprecation] 12, [Structured Output] 11, [0.7.3] 9, [Refactor] 8, [CustomOp] 7, [Model] 7, [DSv4.1] 7, [CG] 7, [ModelRunner] 6, [CI] 4, [Platform] 4, [Tool] 4, [Patch] 2, [v0.9.1] 2, [0.9.1] 2, [Spec Decode] 2, [Core] 2, [Kernel] 2
+- PRs reviewed (others' PRs): **230** (201 merged, 106 distinct authors); 323 review submissions (COMMENTED 126, APPROVED 188, CHANGES_REQUESTED 9); 184 inline comments
+- Reviews by repo: vllm-project/vllm 210, vllm-project/vllm-ascend 14, vllm-project/recipes 6
 - Issues authored: 33 (RFC-titled: 9)
 
 ## Issues / RFCs authored
@@ -52,6 +52,29 @@
 
 ## Merged PRs (newest first)
 
+- 2026-12-04 vllm-project/vllm#71581 (+168/-137) [ROCm][Perf][DSv4.1] DSpark context KV: one stacked WKV GEMM and a KV-only insert
+    - > Cost: the stacked weight is a second copy of the draft WKV, 3 x 512 x 5120 fp8 values (7.5 MiB) per rank.
+    - > **KV insert alone** (3 draft layers, MI355X, graph replay, median of 5 rounds, per-tensor fp8 SWA cache as in DEP serving; both write the same cache bytes):
+    - > **DeepSeek-V4.1-Flash DEP8 with DSpark on MI355X**, torch profiler, 39 decode steps:
+    - > WKV GEMMs (rank 0) | 3 x `bmm_a8w8` 28.7 us | 1 x FlyDSL 6.3 us
+- 2026-12-04 vllm-project/vllm#71560 (+267/-78) [ROCm][Perf][DSv4.1] Build the SWA decode metadata in one or two launches at any batch size on gfx950
+    - > On DeepSeek-V4.1-Flash DEP8 with DSpark on MI355X, a decode step spends 313 us in eager target-side metadata (50 launches) and 149 us in eager draft-side metadata (33 launches), under the torch profiler.
+    - > **Per SWA group, MI355X graph replay** (20 distinct batches, median of 5 rounds; each output checked bit for bit against the 8 launches before timing):
+    - > **DeepSeek-V4.1-Flash DEP8 with DSpark on MI355X**, torch profiler, decode steps of all 8 ranks, rank median:
+    - > - **Throughput:**
+- 2026-12-04 vllm-project/vllm#71525 (+29/-4) [ROCm][Perf][DSv4.1] Use MHCPostOp for the DSpark draft's last post-mix
+    - > All four together: DSpark draft 1711.0 → 1229.8 us per decode step (−28.1 %); whole decode step GPU work 16425.3 → 15895.8 us (−3.2 %); target model graph 14130.7 vs 14184.7 us (unchanged).
+    - > **AgentX c512, 3600 s, with all four DSpark changes** (same serving branch and node, without vs with the four changes, one run each):
+    - > Requests/s | 20.25 | 20.50 | +1.2 %
+    - > Total tok/s/GPU | 355,434 | 361,270 | +1.6 %
+- 2026-12-03 Inferact/amd-kernels#32 (+1926/-2) [Kernel][DSv4.1] Fused EP8 MoE for the 128-expert top-3 DSpark draft layers
+    - > speedup | 2.70x | 2.53x | 2.40x | 2.36x | 2.18x | 1.70x | 1.32x
+    - > speedup | 2.94x | 2.44x | 2.44x | 2.29x | 2.00x | 1.48x | 1.32x
+    - > speedup | 2.72x | 1.98x | 2.24x | 2.02x | 1.39x | 1.17x | 1.14x
+    - > All four together: DSpark draft 1711.0 → 1229.8 us per decode step (−28.1 %); whole decode step GPU work 16425.3 → 15895.8 us (−3.2 %); target model graph 14130.7 vs 14184.7 us (unchanged).
+- 2026-12-02 Inferact/amd-kernels#28 (+43/-1) [Bugfix] Run an entry's warm-up sizes largest first to avoid OOM
+    - > - `tests/test_warm_up_order.py`: an entry that allocates `(n, 8192)` at 64 sizes; the cache must grow by less than 2x its largest buffer (8.1 GiB, 16x the limit, smallest first).
+- 2026-12-02 vllm-project/vllm#70981 (+4/-0) [ROCm][Docker] Install amd-kernels v20261201.00+f59db57 in the vllm-openai image
 - 2026-12-01 Inferact/amd-kernels#18 (+7873/-2790) [Refactor] One op-entry convention for every kernel family
     - > otherwise was measured faster (`Rows`); the op itself still runs there (tests, benchmarks).
     - > workspace / runner builder. The MXFP8 ones take the checkpoint layout (per-row or 32 x 32 block scales) and use
@@ -424,9 +447,13 @@
 
 ## Reviewed PRs (newest first)
 
+- 2026-12-04 vllm-project/vllm#71832 by @YukioZzz [merged] (APPROVED 1) [Doc][AMD] Add Kimi-K3.1-Pro MoRI P/D recipe
+- 2026-12-01 vllm-project/vllm#71056 by @avininjamay8 [merged] (APPROVED 1) [ROCm][Bugfix][MoRIIO] Allow circular-buffer groups without mamba in WRITE mode
+- 2026-11-24 vllm-project/vllm#69541 by @dorado269 [merged] (APPROVED 1) [ROCm][Perf] Skip chunked-context metadata in ROCM_AITER_FA builders whose layers are all sliding-window
 - 2026-11-24 vllm-project/vllm#69540 by @dorado269 [merged] (APPROVED 1) [KV Offload] Remove O(n) heap compaction stalls in CPU LRU policy
 - 2026-11-22 vllm-project/vllm#69223 by @shuoyue21 [open] (COMMENTED 1, APPROVED 1) [MM][CG] Add encoder CUDA graph support for Phi-4-reasoning-vision
-- 2026-11-21 vllm-project/vllm#69090 by @ZhengGong-amd [open] (COMMENTED 1) [ROCm][Perf][DSv4] gfx942 sparse MLA decode: one workgroup per 32 heads
+- 2026-11-21 vllm-project/vllm#69179 by @ZhengGong-amd [merged] (APPROVED 1) [ROCm][MoE] Support MiniMax MXFP4 checkpoints in the AITER Triton W4A16 backend
+- 2026-11-21 vllm-project/vllm#69090 by @ZhengGong-amd [merged] (COMMENTED 1) [ROCm][Perf][DSv4] gfx942 sparse MLA decode: one workgroup per 32 heads
 - 2026-11-20 vllm-project/vllm#68836 by @ChengYao-amd [merged] (APPROVED 1) [Bugfix][KV Offload] Offload the prompt tail of every attention group
 - 2026-11-18 vllm-project/vllm#68300 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][Test] Check the AITER delayed mHC pre against the residual it wrote
 - 2026-11-17 vllm-project/vllm#68089 by @AndreasKaratzas [merged] (APPROVED 1) [ROCm][Bugfix] Refresh AITER env flags in forked processes
@@ -452,7 +479,7 @@
 - 2026-11-05 vllm-project/vllm#65995 by @amd-sriram [merged] (APPROVED 1) [Bugfix][ROCm] Support AITER's preload() in FlyDSL INT4 QuickReduce init
 - 2026-11-05 vllm-project/vllm#65985 by @azaidy [merged] (APPROVED 1) [ROCm][Muse Spark] DSpark draft layers as one persistent FlyDSL launch (--monokernel)
 - 2026-11-05 vllm-project/vllm#65822 by @whx-sjtu [merged] (APPROVED 1) [Perf][KV Connector][ROCm] MoRIIO WRITE: skip blocks the decoder prefix cache already holds
-- 2026-11-04 vllm-project/vllm#65690 by @amd-weisun [open] (APPROVED 1) [Bugfix][ROCm][MoRIIO] READ: fail only the requests of a failed handshake, not the decode engine
+- 2026-11-04 vllm-project/vllm#65690 by @amd-weisun [merged] (APPROVED 1) [Bugfix][ROCm][MoRIIO] READ: fail only the requests of a failed handshake, not the decode engine
 - 2026-11-04 vllm-project/vllm#65555 by @AMD-yanfeiwang [merged] (COMMENTED 1, APPROVED 1) [ROCm][DSv4.1] Score the sparse-indexer prefill on ShardQ token slices
 - 2026-11-04 vllm-project/vllm#65530 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf][MiniMax-M3.1] Retune the MXFP8 dot_scaled GEMM tiles for M=17-256
 - 2026-11-03 vllm-project/vllm#65478 by @Fangzhou-Ai [merged] (APPROVED 1) [ROCm][Perf][MiniMax-M3.1] Fuse the FFN-side MXFP8 activation quant into the post-attention norm and swiglu
