@@ -56,6 +56,10 @@ python3 scripts/build.py --preview
 
 Requirements: Python 3.9+ with PyYAML, `curl`, `unzip`, and `gh` for GitHub sync.
 
+**Forked this repository?** `data/` holds the original author's resume. Ask your agent to
+"replace the author's data with mine" (skill `resume-fork-init`), or run
+`python3 scripts/reset_data.py --dry-run` / `--yes` yourself to start from a blank skeleton.
+
 ## Using it with an agent
 
 Open the project in your coding agent and just ask. The agent follows [`AGENTS.md`](AGENTS.md) and the
@@ -86,6 +90,7 @@ npx skills add cedar-ai-project/resume-auto-updater --skill resume-github-sync
 
 | Skill | Purpose |
 |---|---|
+| `resume-fork-init` | After forking: remove the original author's data and build your own first resume from your old resume, GitHub data or reports |
 | `resume-env-setup` | Prepare a new machine: check and install Python deps, Typst, fonts and the GitHub CLI. Other skills run its check first and call it automatically when something is missing |
 | `resume-github-sync` | Pull merged PRs / reviews / RFCs from GitHub and turn them into quantified achievements |
 | `resume-from-report` | Turn weekly / monthly reports and self-reviews into resume bullets |
@@ -103,6 +108,7 @@ up automatically (`.claude/skills` links to `skills/`), no installation needed.
 | `bash scripts/setup.sh [--check]` | Install PyYAML, Typst and fonts (idempotent); `--check` only reports status, exit 1 if something is missing |
 | `python3 scripts/fetch_github.py [--since YYYY-MM-DD] [--user LOGIN]` | Fetch contributions to `data/github/` (`digest.md` + `contributions.json`) |
 | `python3 scripts/build.py [--lang en] [--preview] [--max-pages N] [--density 0-6]` | Render PDF, auto-fit page limit; exits 2 if content must be trimmed |
+| `python3 scripts/reset_data.py [--dry-run \| --yes] [--keep-samples]` | Forks only: delete the original author's data and start from `template/resume.example.zh.yaml` |
 
 ## Project layout
 
@@ -111,7 +117,7 @@ data/resume.zh.yaml     your resume (source of truth); resume.en.yaml for Englis
 data/photo.jpg          profile photo
 data/inputs/            reports, old resumes, notes
 data/github/            fetched GitHub data
-template/resume.typ     Typst template
+template/resume.typ     Typst template (resume.example.zh.yaml: blank skeleton for forks)
 scripts/                setup, GitHub fetch, build
 output/                 generated PDFs (output/preview/ for PNG previews)
 skills/                 agent skills (.claude/skills -> skills)

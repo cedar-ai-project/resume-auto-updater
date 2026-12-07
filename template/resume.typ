@@ -146,7 +146,11 @@
 }
 #let duration(start, end) = {
   let today = str(meta.at("updated", default: "2026.12")).replace("-", ".").split(".").slice(0, 2).join(".")
-  let m = to-months(if end == "present" { today } else { end }) - to-months(start)
+  // Skip (instead of failing the build) when a date is not "YYYY.MM", e.g. an unfilled placeholder.
+  let ym = regex("^\d{4}\.\d{1,2}$")
+  let end-date = if end == "present" { today } else { str(end) }
+  if str(start).match(ym) == none or end-date.match(ym) == none { return none }
+  let m = to-months(end-date) - to-months(start)
   if m <= 0 { return none }
   let y = calc.quo(m, 12)
   let r = calc.rem(m, 12)
@@ -385,7 +389,10 @@
 
 #for key in layout.at("sections", default: ("summary", "education", "experience", "skills", "project_experience")) {
   let source = if key == "project_experience" { "experience" } else { key }
-  if source in cv and key in renderers {
+  // Skip sections whose data is missing or empty (e.g. `projects: []` in a fresh skeleton).
+  let value = cv.at(source, default: none)
+  let empty = value == none or (type(value) in (array, str, dictionary) and value.len() == 0)
+  if not empty and key in renderers {
     let titles = layout.at("titles", default: (:))
     if key == "highlights" { v(sp(0.75em)) } else { section(key, title: titles.at(key, default: none)) }
     renderers.at(key)()

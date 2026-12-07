@@ -24,9 +24,11 @@ data/inputs/             # reports / old resumes / notes the user hands over
 data/github/digest.md    # output of scripts/fetch_github.py (contributions.json = full raw data)
 data/github/stats.json   # numbers the resume binds to with #stat("..."); regenerated on every fetch
 template/resume.typ      # Typst template (reads the YAML directly)
+template/resume.example.zh.yaml  # blank resume skeleton for forks (copied by scripts/reset_data.py)
 scripts/setup.sh         # installs PyYAML, Typst and fonts (IBM Plex, Noto Serif SC, Font Awesome); `--check` only reports
 scripts/fetch_github.py  # gh CLI -> data/github/
 scripts/build.py         # YAML -> PDF in output/, auto-fits the page limit
+scripts/reset_data.py    # forks: remove the original author's data, start from the skeleton
 skills/                  # agent skills (.claude/skills is a symlink to it)
 ```
 
@@ -35,6 +37,7 @@ skills/                  # agent skills (.claude/skills is a symlink to it)
 | User intent | Playbook |
 |---|---|
 | New machine / "set up the resume tool" (also: any `setup.sh --check` failure) | `skills/resume-env-setup/SKILL.md` |
+| "I forked this repo, replace the author's data with mine" | `skills/resume-fork-init/SKILL.md` |
 | "Pull my GitHub PRs/reviews and update my resume" | `skills/resume-github-sync/SKILL.md` |
 | "Here is my weekly/monthly report, add it to my resume" | `skills/resume-from-report/SKILL.md` |
 | "Here is my old resume, build a new one from it" | `skills/resume-import/SKILL.md` |

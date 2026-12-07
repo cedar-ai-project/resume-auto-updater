@@ -52,6 +52,9 @@ python3 scripts/build.py --preview
 
 依赖：Python 3.9+ 及 PyYAML、`curl`、`unzip`；GitHub 同步需要 `gh`。
 
+**Fork 了本仓库？** `data/` 里是原作者的简历。让 Agent“把作者的数据换成我自己的”（skill
+`resume-fork-init`），或自己运行 `python3 scripts/reset_data.py --dry-run` / `--yes`，从空白骨架开始。
+
 ## 配合 Agent 使用
 
 在编程 Agent 中打开本项目，直接用自然语言提需求即可。Agent 会遵循 [`AGENTS.md`](AGENTS.md) 和
@@ -82,6 +85,7 @@ npx skills add cedar-ai-project/resume-auto-updater --skill resume-github-sync
 
 | Skill | 作用 |
 |---|---|
+| `resume-fork-init` | Fork 之后：清除原作者的数据，并根据你的旧简历、GitHub 数据或工作汇报生成你自己的第一份简历 |
 | `resume-env-setup` | 新机器环境准备：检查并安装 Python 依赖、Typst、字体和 GitHub CLI。其他 skill 会先运行它的检查，缺东西时自动调用它 |
 | `resume-github-sync` | 从 GitHub 拉取已合入的 PR / Review / RFC，总结为可量化的工作成果 |
 | `resume-from-report` | 把周报、月报和年度自评整理为简历条目 |
@@ -98,6 +102,7 @@ npx skills add cedar-ai-project/resume-auto-updater --skill resume-github-sync
 | `bash scripts/setup.sh [--check]` | 安装 PyYAML、Typst 和字体（可重复执行）；`--check` 只报告状态，缺少必需项时退出码为 1 |
 | `python3 scripts/fetch_github.py [--since YYYY-MM-DD] [--user LOGIN]` | 拉取贡献数据到 `data/github/`（`digest.md` + `contributions.json`） |
 | `python3 scripts/build.py [--lang en] [--preview] [--max-pages N] [--density 0-6]` | 渲染 PDF 并自动适配页数；内容仍需精简时退出码为 2 |
+| `python3 scripts/reset_data.py [--dry-run \| --yes] [--keep-samples]` | 仅用于 fork：删除原作者的数据，从 `template/resume.example.zh.yaml` 骨架开始 |
 
 ## 项目结构
 
@@ -106,7 +111,7 @@ data/resume.zh.yaml     你的简历（主数据源）；英文版为 resume.en.
 data/photo.jpg          个人照片
 data/inputs/            汇报、旧简历、备注等素材
 data/github/            拉取的 GitHub 数据
-template/resume.typ     Typst 模板
+template/resume.typ     Typst 模板（resume.example.zh.yaml：供 fork 使用的空白骨架）
 scripts/                安装、GitHub 拉取、构建脚本
 output/                 生成的 PDF（output/preview/ 下为 PNG 预览）
 skills/                 Agent Skills（.claude/skills -> skills）

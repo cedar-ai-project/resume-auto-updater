@@ -1,0 +1,78 @@
+# 简历骨架（中文版）。scripts/reset_data.py 会把它复制为 data/resume.zh.yaml。
+# 把占位内容换成你自己的；文本字段按 Typst markup 渲染：*加粗*、#n[量化数字]、
+# #gh("owner/repo#123")、#link("url")[文字]、#stat("...")。编写规则见 AGENTS.md。
+# 条目加 `hidden: true` 可保留内容但不渲染。
+
+meta:
+  lang: zh
+  updated: "YYYY-MM-DD"
+  page_limit: 2
+  sources: []
+  # scripts/fetch_github.py 据此生成 data/github/stats.json；正文用 #stat("...") 引用，每次拉取后自动更新。
+  github_stats:
+    reviews_since: ""             # 统计 Review 的起始日期，如当前工作的入职日 "2026-01-01"；留空则不统计
+    focus:
+      label: ""                   # 关注领域名称，如 "AMD/ROCm"
+      pattern: ""                 # 按 PR 标题/标签匹配的正则，如 '(rocm|\bamd\b)'；留空则不筛选
+
+layout:
+  density: 0
+  experience_notes: false         # 工作经历不显示 summary
+  experience_duration: false      # 工作经历不显示时长
+  sections: [summary, education, experience, skills, project_experience, projects]
+
+basics:
+  name: 你的名字
+  name_alt: Your Name
+  headline: 职位 @ 公司 ｜ 社区角色 ｜ 技术方向
+  # photo: photo.jpg              # 把照片放到 data/photo.jpg 后取消注释
+  contact_rows:
+    - - { icon: phone, text: "000-0000-0000", url: "tel:00000000000" }
+      - { icon: email, text: "you@example.com", url: "mailto:you@example.com" }
+      - { icon: location, text: "城市" }
+    - - { icon: github, text: "github.com/your-github", url: "https://github.com/your-github" }
+
+summary: >-
+  一段话的个人简介：当前职位、开源身份、代表性贡献数字（如 #n[#stat("merged_prs.total")] 个合入 PR）、技术方向。
+
+experience:
+  - org: 公司
+    team: 部门
+    role: 职位
+    start: "2024.01"
+    end: present
+    summary: 一句话描述这段工作的目标
+    projects:
+      - name: 项目名称
+        background: >-
+          要解决什么问题、面向谁、你的角色。
+        items:
+          - tag: Perf
+            text: >-
+              *你主导/完成的工作*：做法 + 可量化的结果（如吞吐提升 #n[10%]）。
+            details:
+              - >-
+                *子项一*：做法与结果；
+              - >-
+                *子项二*：做法与结果。
+          - tag: Community
+            text: >-
+              社区贡献：Review、Issue、文档等。
+
+skills:
+  - label: 技术方向
+    text: >-
+      你熟悉的原理、框架与优化手段。
+  - label: 工具 & AI
+    text: >-
+      常用开发工具与 AI 工具。
+
+education:
+  - school: 学校
+    college: 学院
+    major: 专业
+    degree: 学位
+    start: "2016.09"
+    end: "2020.06"
+
+projects: []
