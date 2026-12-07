@@ -1,15 +1,15 @@
 # GitHub contributions digest: @shen-shanshan
 
-- Window: 2021-07-26 .. 2026-12-06  (generated 2026-12-06T12:59:43)
+- Window: 2021-07-26 .. 2026-12-07  (generated 2026-12-07T02:45:51)
 - Full data (PR bodies etc.): `contributions.json` next to this file
 
 ## Stats
 
-- Merged PRs: **201** (+36294 / -24262 lines)
-- By org: vllm-project 183, cosdt 7, Inferact 4, 2noise 2, ggml-org 1, Ascend 1, ray-project 1, SemiAnalysisAI 1, opensourceways 1
-- By repo: vllm-project/vllm-ascend 111, vllm-project/vllm 71, cosdt/vllm-ascend 7, Inferact/amd-kernels 4, 2noise/ChatTTS 2, ggml-org/llama.cpp 1, Ascend/docs 1, ray-project/ray 1, vllm-project/recipes 1, SemiAnalysisAI/InferenceX 1, opensourceways/agent-skills 1
-- By year: 2024: 5, 2025: 126, 2026: 70
-- Title tags: [Doc] 39, [Bugfix] 39, [MM] 33, [Misc] 28, [ROCm] 26, [Perf] 24, [V1] 14, [V0 Deprecation] 12, [Structured Output] 11, [0.7.3] 9, [Refactor] 8, [CustomOp] 7, [Model] 7, [DSv4.1] 7, [CG] 7, [ModelRunner] 6, [CI] 4, [Platform] 4, [Tool] 4, [Patch] 2, [v0.9.1] 2, [0.9.1] 2, [Spec Decode] 2, [Core] 2, [Kernel] 2
+- Merged PRs: **202** (+40329 / -24336 lines)
+- By org: vllm-project 184, cosdt 7, Inferact 4, 2noise 2, ggml-org 1, Ascend 1, ray-project 1, SemiAnalysisAI 1, opensourceways 1
+- By repo: vllm-project/vllm-ascend 111, vllm-project/vllm 72, cosdt/vllm-ascend 7, Inferact/amd-kernels 4, 2noise/ChatTTS 2, ggml-org/llama.cpp 1, Ascend/docs 1, ray-project/ray 1, vllm-project/recipes 1, SemiAnalysisAI/InferenceX 1, opensourceways/agent-skills 1
+- By year: 2024: 5, 2025: 126, 2026: 71
+- Title tags: [Doc] 39, [Bugfix] 39, [MM] 33, [Misc] 28, [ROCm] 27, [Perf] 24, [V1] 14, [V0 Deprecation] 12, [Structured Output] 11, [0.7.3] 9, [Refactor] 8, [CustomOp] 7, [Model] 7, [DSv4.1] 7, [CG] 7, [ModelRunner] 6, [CI] 4, [Platform] 4, [Tool] 4, [Patch] 2, [v0.9.1] 2, [0.9.1] 2, [Spec Decode] 2, [Core] 2, [Kernel] 2
 - PRs reviewed (others' PRs): **230** (201 merged, 106 distinct authors); 323 review submissions (COMMENTED 126, APPROVED 188, CHANGES_REQUESTED 9); 184 inline comments
 - Reviews by repo: vllm-project/vllm 210, vllm-project/vllm-ascend 14, vllm-project/recipes 6
 - Issues authored: 33 (RFC-titled: 9)
@@ -52,6 +52,11 @@
 
 ## Merged PRs (newest first)
 
+- 2026-12-07 vllm-project/vllm#69415 (+4035/-74) [ROCm][Feat] Initial support for amd-kernels integration and add routes for DeepSeek-V4.1-Flash DEP8 path
+    - > way vLLM calls it and its first user, DeepSeek-V4.1-Flash at DEP8 on MI355X (21 routes, taken over from #69097, which
+    - > - One MI355X (`VLLM_ROCM_USE_AITER=1`, amd-kernels `v20261203.00+f439e0c`):
+    - > 102 passed in 106.86s # incl. the existing tests/models/deepseek_v41/amd/mono (44)
+    - > **End to end** (8x MI355X, DEP8, DSpark 5 tokens with real rejection sampling):
 - 2026-12-04 vllm-project/vllm#71581 (+168/-137) [ROCm][Perf][DSv4.1] DSpark context KV: one stacked WKV GEMM and a KV-only insert
     - > Cost: the stacked weight is a second copy of the draft WKV, 3 x 512 x 5120 fp8 values (7.5 MiB) per rank.
     - > **KV insert alone** (3 draft layers, MI355X, graph replay, median of 5 rounds, per-tensor fp8 SWA cache as in DEP serving; both write the same cache bytes):

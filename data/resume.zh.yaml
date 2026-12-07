@@ -4,12 +4,12 @@
 
 meta:
   lang: zh
-  updated: "2026-12-06"
+  updated: "2026-12-07"
   page_limit: 2
   sources:
     - 旧简历 my_resume_20261006.tex、2026 H2 AMD 年度自评、个人链接（内容已并入本文件，原文件已删除）
     - ../profile/src/data (开源身份、个人项目)
-    - data/github/digest.md (fetched 2026-12-06)
+    - data/github/digest.md (fetched 2026-12-07)
 
 layout:
   density: 0
@@ -33,7 +33,7 @@ basics:
       - { icon: blog, text: "shen-shanshan.github.io", url: "https://shen-shanshan.github.io/" }
 
 summary: >-
-  现任 AMD ROCm 高级软件工程师（此前就职于华为昇腾），长期致力于为 GPU/NPU 构筑 vLLM 大模型推理开源软件生态。现为 *vLLM Maintainer*、*Inferact AMD-Kernels Maintainer* 及 *SemiAnalysis InferenceX Collaborator*，曾为 *vLLM-Ascend Core Contributor*，累计在 vllm-project 合入 #n[183] 个 PR。主要聚焦于 AMD GPU 上 DeepSeek 等主流 LLM 的性能优化、多模态推理（ViT 执行优化）与硬件可移植性。
+  现任 AMD ROCm 高级软件工程师（此前就职于华为昇腾），长期致力于为 GPU/NPU 构筑 vLLM 大模型推理开源软件生态。现为 *vLLM Maintainer*、*Inferact AMD-Kernels Maintainer* 及 *SemiAnalysis InferenceX Collaborator*，曾为 *vLLM-Ascend Core Contributor*，累计在 vllm-project 合入 #n[184] 个 PR。主要聚焦于 AMD GPU 上 DeepSeek 等主流 LLM 的性能优化、多模态推理（ViT 执行优化）与硬件可移植性。
 
 highlights:
   - { value: "179", label: "vLLM 社区合入 PR" }
@@ -45,7 +45,7 @@ highlights:
 experience:
   - org: AMD
     team: ROCm
-    role: Senior Software Engineer
+    role: 高级软件工程师
     start: "2026.07"
     end: present
     summary: 致力于为 AMD GPU 构筑高效易用的 LLM 推理开源软件生态
@@ -73,9 +73,8 @@ experience:
             text: >-
               *DeepSeek-V4.1-Flash 新特性*：基于 FlyDSL 自研 Batched MXFP8 GEMM 融合输出 Kernel，单 Kernel 提速 #n[9.7%–21.4%] 且结果 Bit-exact；将 MXFP8 输入量化融合进上游 Kernel，省去 3 次独立 Launch；为 AITER MegaMoE 支持动态 EPLB，DEP8 c512 下 P90 交互速率提升 #n[5.2%–6.4%]、单卡吞吐提升 #n[4.6%]。
           - tag: Infra
-            hidden: true
             text: >-
-              *AMD-Kernels 统一接入规范*：作为 Inferact AMD-Kernels Maintainer，将 MiniMax-M3.1、DeepSeek-V4.1、Kimi-K3.1 各自重复实现的路由开关与配置收敛为模型无关的公共实现 #gh("Inferact/amd-kernels#18")，降低新模型接入成本；在 MI355 上启用 ViT CUDA Graph CI 测试。
+              *AMD-Kernels 接入 vLLM*：作为 Inferact AMD-Kernels Maintainer，设计并合入 vLLM 与 amd-kernels 的模型无关接入层 #gh("vllm-project/vllm#69415")（路由声明、前置条件检查、按路由开关与回退），首个落地 DeepSeek-V4.1-Flash DEP8 的 #n[21] 条 FlyDSL Kernel 路由，GSM8K、GPQA-Diamond 精度与原路径持平；并统一 amd-kernels 各 Kernel 家族的接入规范 #gh("Inferact/amd-kernels#18")，降低新模型接入成本。
           - tag: Perf
             text: >-
               *DeepSeek-V4.1-Flash DSpark 草稿模型优化*：基于 FlyDSL 自研 128 专家 Top-3 融合 EP8 MoE Kernel #gh("Inferact/amd-kernels#32")，相比 AITER MegaMoEV2 提速 #n[1.32–2.94×]；并将草稿模型的 mHC post-mix、SWA Decode 元数据构建与上下文 KV 计算分别改为融合算子、1–2 次 Launch 与单次堆叠 GEMM。四项合计草稿模型单步耗时降低 #n[28.1%]，AgentX c512 单卡吞吐提升 #n[1.6%]。
