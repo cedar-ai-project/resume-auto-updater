@@ -116,7 +116,9 @@ docs/images/            README 用图（简历样例截图）
 ## 简历数据格式
 
 简历是一个 YAML 文件（参考 [`data/resume.zh.yaml`](data/resume.zh.yaml)）。文本字段支持 Typst 标记：
-`*加粗*`、`#n[+14.4%]` 高亮量化数字、`#gh("owner/repo#123")` 链接 PR/Issue、`#link("url")[文字]`。
+`*加粗*`、`#n[+14.4%]` 高亮量化数字、`#gh("owner/repo#123")` 链接 PR/Issue、`#link("url")[文字]`，
+以及 `#stat("reviews_window.prs")` 引用 GitHub 统计数字（来自 `data/github/stats.json`，由
+`meta.github_stats` 配置），每次拉取后自动更新。
 给任意条目加上 `hidden: true` 即可保留数据但不渲染。转义规则见 [`AGENTS.md`](AGENTS.md)。
 
 ## 路线图

@@ -122,7 +122,8 @@ docs/images/            README images (resume sample screenshots)
 
 The resume is a YAML file (see [`data/resume.zh.yaml`](data/resume.zh.yaml)). Text fields accept
 Typst markup: `*bold*`, `#n[+14.4%]` for highlighted metrics, `#gh("owner/repo#123")` for PR/issue
-links, `#link("url")[text]`. Set `hidden: true` on any item to keep it in the data but not render it.
+links, `#link("url")[text]`, and `#stat("reviews_window.prs")` for GitHub numbers that refresh on
+every fetch (from `data/github/stats.json`, configured by `meta.github_stats`). Set `hidden: true` on any item to keep it in the data but not render it.
 Escaping rules are in [`AGENTS.md`](AGENTS.md).
 
 ## Roadmap

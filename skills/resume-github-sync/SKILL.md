@@ -51,7 +51,11 @@ but refresh the highlight totals from a full-history fetch.
 - Merge into the matching job/project in `data/resume.zh.yaml`; don't duplicate existing bullets —
   refresh their numbers instead.
 - New work goes under the current job with full detail. Link RFCs/key PRs with `#gh(...)`.
-- Update the numbers in `summary` (and `highlights` if enabled), `meta.updated`, `meta.sources`.
+  Keep the item order from AGENTS.md: performance work becomes a `<n>` detail under the matching
+  model's `[Perf]` item; other tags in the middle; `[Community]` last.
+- GitHub counts bound with `#stat(...)` (summary PR total, `[Community]` reviews) refresh by
+  themselves from `data/github/stats.json`; check its values look right and never hard-code them.
+  Update hard-coded numbers elsewhere (and `highlights` if enabled), `meta.updated`, `meta.sources`.
 - If the user keeps an English resume (`data/resume.en.yaml`), ask whether to sync it too.
 
 ## 5. Build and verify

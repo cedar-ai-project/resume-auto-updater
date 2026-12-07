@@ -69,6 +69,14 @@ def main() -> None:
     except ValueError:
         sys.exit(f"error: {data} must live inside the project ({ROOT}) so Typst can read it")
 
+    # The template reads #stat(...) numbers from github/stats.json next to the YAML.
+    stats_file = data.parent / "github" / "stats.json"
+    if not stats_file.exists():
+        stats_file.parent.mkdir(parents=True, exist_ok=True)
+        stats_file.write_text("{}\n", encoding="utf-8")
+        print(f"warning: {stats_file} missing; #stat(...) values render as '?'. "
+              "Run scripts/fetch_github.py to fill it.", file=sys.stderr)
+
     cv = yaml.safe_load(data.read_text(encoding="utf-8"))
     meta, layout = cv.get("meta", {}), cv.get("layout", {})
     lang = meta.get("lang", args.lang)

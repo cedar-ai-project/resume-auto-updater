@@ -6,10 +6,13 @@ Collects:
   - PRs reviewed by the user (excluding their own), with per-PR review states
   - issues authored by the user (RFCs, trackers, bug reports)
 
-Writes two files to --out (default: data/github/):
+Writes three files to --out (default: data/github/):
   - contributions.json  full raw data, for precise lookups (e.g. PR bodies)
   - digest.md           compact, agent-readable summary with stats and
                         benchmark-looking lines extracted from PR bodies
+  - stats.json          numbers the resume binds to with #stat("..."), so they refresh on every
+                        fetch; the review window and focus area come from `meta.github_stats` in
+                        the resume YAML (see AGENTS.md)
 
 Requires: `gh` installed and logged in (`gh auth login`).
 
@@ -46,6 +49,7 @@ REVIEWED_FIELDS = """
     number title url createdAt mergedAt state
     author { login }
     repository { nameWithOwner isPrivate }
+    labels(first: 10) { nodes { name } }
     reviews(author: "%(user)s", first: 50) {
       totalCount
       nodes { state submittedAt comments { totalCount } }
@@ -232,6 +236,58 @@ def write_digest(path: Path, stats: dict, prs: list[dict], reviewed: list[dict],
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
+def load_stats_config(resume: Path) -> dict:
+    """`meta.github_stats` from the resume YAML, e.g.
+    {reviews_since: "2026-07-01", focus: {label: "AMD/ROCm", pattern: "rocm|amd|..."}}."""
+    if not resume.exists():
+        return {}
+    import yaml  # only needed here; the fetch itself is stdlib-only
+    cv = yaml.safe_load(resume.read_text(encoding="utf-8")) or {}
+    return (cv.get("meta") or {}).get("github_stats") or {}
+
+
+def resume_stats(cfg: dict, stats: dict, reviewed: list[dict], fetch_since: dt.date) -> dict:
+    """Numbers the resume binds to (data/github/stats.json), addressed as #stat("a.b.c")."""
+    m = stats["merged_prs"]
+    out = {
+        "generated_at": stats["generated_at"],
+        "user": stats["user"],
+        "merged_prs": {"total": m["total"], "by_org": m["by_org"], "by_repo": m["by_repo"]},
+        "reviews": {k: stats["reviews"][k] for k in ("prs_reviewed", "prs_reviewed_merged", "distinct_authors")},
+    }
+    since = cfg.get("reviews_since")
+    if not since:
+        return out
+    since = str(since)
+    if since < str(fetch_since):
+        print(f"warning: reviews_since {since} is before the fetch window ({fetch_since}); "
+              "review numbers will be incomplete", file=sys.stderr)
+
+    def window(prs: list[dict]) -> dict:
+        return {
+            "prs": len(prs),
+            "merged": sum(1 for x in prs if x["mergedAt"]),
+            "authors": len({x["author"]["login"] for x in prs if x.get("author")}),
+            "submissions": sum(len(x["reviews"]["nodes"]) for x in prs),
+        }
+
+    # Reviews submitted on or after `since` (a PR counts once, however many times it was reviewed).
+    win = []
+    for x in reviewed:
+        nodes = [n for n in x["reviews"]["nodes"] if (n["submittedAt"] or "")[:10] >= since]
+        if nodes:
+            win.append({**x, "reviews": {"nodes": nodes}})
+    out["reviews_window"] = {"since": since, **window(win)}
+
+    focus = cfg.get("focus") or {}
+    if focus.get("pattern"):
+        rx = re.compile(focus["pattern"], re.IGNORECASE)
+        hits = [x for x in win
+                if rx.search(x["title"]) or any(rx.search(l["name"]) for l in x.get("labels", {}).get("nodes", []))]
+        out["reviews_window"]["focus"] = {"label": focus.get("label", ""), **window(hits)}
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--user", help="GitHub login (default: the logged-in gh user)")
@@ -239,6 +295,8 @@ def main() -> None:
     ap.add_argument("--until", help="YYYY-MM-DD (default: today)")
     ap.add_argument("--out", default=str(ROOT / "data" / "github"), help="output directory")
     ap.add_argument("--include-private", action="store_true", help="keep PRs from private repos")
+    ap.add_argument("--resume", default=str(ROOT / "data" / "resume.zh.yaml"),
+                    help="resume YAML whose meta.github_stats configures stats.json")
     args = ap.parse_args()
 
     user = args.user or current_user()
@@ -278,8 +336,10 @@ def main() -> None:
         encoding="utf-8",
     )
     write_digest(out / "digest.md", stats, prs, reviewed, issues)
-    print(json.dumps(stats, ensure_ascii=False, indent=1))
-    print(f"wrote {out/'contributions.json'} and {out/'digest.md'}", file=sys.stderr)
+    bound = resume_stats(load_stats_config(Path(args.resume)), stats, reviewed, since)
+    (out / "stats.json").write_text(json.dumps(bound, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(bound, ensure_ascii=False, indent=1))
+    print(f"wrote {out/'contributions.json'}, {out/'digest.md'} and {out/'stats.json'}", file=sys.stderr)
 
 
 if __name__ == "__main__":

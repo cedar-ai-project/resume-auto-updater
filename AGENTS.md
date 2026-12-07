@@ -22,6 +22,7 @@ data/resume.zh.yaml      # the resume (Chinese, source of truth); resume.<lang>.
 data/photo.jpg           # profile photo referenced by basics.photo
 data/inputs/             # reports / old resumes / notes the user hands over
 data/github/digest.md    # output of scripts/fetch_github.py (contributions.json = full raw data)
+data/github/stats.json   # numbers the resume binds to with #stat("..."); regenerated on every fetch
 template/resume.typ      # Typst template (reads the YAML directly)
 scripts/setup.sh         # installs PyYAML, Typst and fonts (IBM Plex, Noto Serif SC, Font Awesome); `--check` only reports
 scripts/fetch_github.py  # gh CLI -> data/github/
@@ -59,6 +60,14 @@ Every workflow ends with a build: `python3 scripts/build.py` (add `--preview` an
   detailed under 项目经历 (`project_experience`). Default section order follows the classic Chinese
   tech resume: summary → highlights → education → experience → skills → project experience →
   personal projects.
+- **Item order in the current job's project**: `[Perf]` items first, one per model (e.g. DeepSeek-V4-Pro,
+  DeepSeek-V4.1-Flash), each with numbered `details` (`<1>`, `<2>`, ...) per optimization; then the
+  other tags (`[KV Cache]`, `[Kernel]`, `[Infra]`, `[Stability]`, ...); `[Community]` always last.
+  New performance work for a model becomes a new detail under that model's `[Perf]` item.
+- **Live GitHub numbers**: counts that come from GitHub (merged PRs, reviews, reviewed authors) are
+  bound with `#stat("...")` to `data/github/stats.json`, never hard-coded, so every fetch + build
+  refreshes them. The review window and the focus filter (e.g. AMD/ROCm by title/label regex) are
+  configured in `meta.github_stats` of the resume YAML.
 - **Recency weighting**: the current job gets the most detail (projects, sub-bullets); each older job
   gets progressively shorter; jobs older than ~5 years collapse to one or two lines.
 - **Readability over density**: don't squeeze line spacing to fit more. The template's density
@@ -93,7 +102,10 @@ work, or expand the summary/projects — then rebuild. The fill level is printed
 
 Text fields are evaluated as Typst markup. Use `>-` folded YAML scalars for long text (safe for `#`,
 `:` and quotes). Available: `*bold*`, `#n[38.35%]` (highlighted metric), `#gh("vllm-project/vllm#52911")`
-(linked `#52911`), `#link("https://...")[text]`, `#tag[Perf]`.
+(linked `#52911`), `#link("https://...")[text]`, `#tag[Perf]`, `#stat("reviews_window.prs")` (a number
+from `data/github/stats.json`; keys: `merged_prs.total`, `merged_prs.by_org.<org>`,
+`merged_prs.by_repo.<owner/repo>`, `reviews.prs_reviewed`, `reviews_window.{prs,merged,authors}`,
+`reviews_window.focus.{prs,merged,authors}`; an unknown key renders a red `?`).
 
 Characters with special meaning — escape with a backslash when meant literally:
 `#` → `\#`, `@` → `\@`, `$` → `\$`, `_` → `\_` (or wrap code identifiers in backticks: `` `max_tokens` ``),

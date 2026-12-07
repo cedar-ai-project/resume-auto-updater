@@ -122,7 +122,17 @@
   link(url, underline(text(font: mono, size: 0.95em, if parts.len() > 1 { "#" + parts.at(1) } else { parts.at(0) })))
 }
 #let tag(body) = text(weight: "bold", fill: theme.emph)[\[#body\]]
-#let markup-scope = (n: n, gh: gh, tag: tag)
+// Numbers from data/github/stats.json (written by scripts/fetch_github.py), so they refresh on
+// every fetch: #stat("reviews_window.prs"). An unknown key renders a red "?" to stand out.
+#let gh-stats = json(data-dir + "/github/stats.json")
+#let stat(path) = {
+  let v = gh-stats
+  for key in path.split(".") {
+    if type(v) == dictionary and key in v { v = v.at(key) } else { return text(fill: red, weight: "bold", "?") }
+  }
+  str(v)
+}
+#let markup-scope = (n: n, gh: gh, tag: tag, stat: stat)
 #let md(s) = if s == none { none } else if type(s) == str { eval(s, mode: "markup", scope: markup-scope) } else { s }
 
 #let visible(items) = items.filter(x => type(x) != dictionary or not x.at("hidden", default: false))

@@ -10,6 +10,12 @@ meta:
     - 旧简历 my_resume_20261006.tex、2026 H2 AMD 年度自评、个人链接（内容已并入本文件，原文件已删除）
     - ../profile/src/data (开源身份、个人项目)
     - data/github/digest.md (fetched 2026-12-07)
+  # scripts/fetch_github.py 据此生成 data/github/stats.json；正文用 #stat("...") 引用，每次拉取后自动更新。
+  github_stats:
+    reviews_since: "2026-07-01"   # 入职 AMD 起
+    focus:
+      label: AMD/ROCm
+      pattern: '(rocm|\bamd\b|aiter|mi3\d\d|gfx9\d*|\bhip\b|mori|flydsl|instinct)'
 
 layout:
   density: 0
@@ -33,7 +39,7 @@ basics:
       - { icon: blog, text: "shen-shanshan.github.io", url: "https://shen-shanshan.github.io/" }
 
 summary: >-
-  现任 AMD ROCm 高级软件工程师（此前就职于华为昇腾），长期致力于为 GPU/NPU 构筑 vLLM 大模型推理开源软件生态。现为 *vLLM Maintainer*、*Inferact AMD-Kernels Maintainer* 及 *SemiAnalysis InferenceX Collaborator*，曾为 *vLLM-Ascend Core Contributor*，累计在 vllm-project 合入 #n[184] 个 PR。主要聚焦于 AMD GPU 上 DeepSeek 等主流 LLM 的性能优化、多模态推理（ViT 执行优化）与硬件可移植性。
+  现任 AMD ROCm 高级软件工程师（此前就职于华为昇腾），长期致力于为 GPU/NPU 构筑 vLLM 大模型推理开源软件生态。现为 *vLLM Maintainer*、*Inferact AMD-Kernels Maintainer* 及 *SemiAnalysis InferenceX Collaborator*，曾为 *vLLM-Ascend Core Contributor*，累计在 vllm-project 合入 #n[#stat("merged_prs.by_org.vllm-project")] 个 PR。主要聚焦于 AMD GPU 上 DeepSeek 等主流 LLM 的性能优化、多模态推理（ViT 执行优化）与硬件可移植性。
 
 highlights:
   - { value: "179", label: "vLLM 社区合入 PR" }
@@ -54,36 +60,44 @@ experience:
         background: >-
           面对 NVIDIA B200/B300 在推理市场的优势，基于 MI355X、ROCm 软件栈与 vLLM，优化 DeepSeek-V4/V4.1 等主流 LLM 的推理性能，提升 AMD GPU 的市场竞争力与 AMD 在开源社区的影响力。
         items:
+          # 排列顺序：[Perf] 按模型分项在前 → 其它项居中 → [Community] 最后。
           - tag: Perf
             text: >-
-              *主导 DeepSeek-V4 在 MI355X 上的性能优化*：发起 RFC #gh("vllm-project/vllm#52911") 并协调团队 6 位同事分工；逐层对比 vLLM 与 ATOM 的 Profile Trace 定位差距，拆分为可独立合入的 PR，每个均附 A/B Benchmark 与精度验证。
+              *主导 DeepSeek-V4-Pro 在 MI355X 上的性能优化*：发起 RFC #gh("vllm-project/vllm#52911") 并协调团队 6 位同事分工；逐层对比 vLLM 与 ATOM 的 Profile Trace 定位差距，拆分为可独立合入的 PR，每个均附 A/B Benchmark 与精度验证。
             details:
               - >-
                 *算子融合*：集成 AITER mHC post/pre + RMSNorm、SWA q/kv RMSNorm + FP8 Group Quant 融合算子，融合段提速 #n[38.35%]，3 个 Kernel 合 1 后加速 #n[2.90×]；
               - >-
-                *多流并行*：在 Full Graph Decode 中实现 CSA 三流、HCA 双流并行及小 Batch 发射顺序优化，CSA 层提速 #n[12.99%]、HCA 层提速 #n[7.47%]，Conc=1 吞吐提升 #n[7.22%]、TPOT 降低 #n[7.26%]；DeepSeek-V4.1-Flash 按层类型多流并行后 Conc=1 TTFT 降低 #n[32.2%]；
+                *多流并行*：在 Full Graph Decode 中实现 CSA 三流、HCA 双流并行及小 Batch 发射顺序优化，CSA 层提速 #n[12.99%]、HCA 层提速 #n[7.47%]，Conc=1 吞吐提升 #n[7.22%]、TPOT 降低 #n[7.26%]；
               - >-
                 *MXFP4 Sparse Indexer*：引入 Paged MXFP4 Indexer 并推动其成为默认配置，TTFT 最多降低 #n[30.7%]，KV Cache 容量提升 #n[9.2%]，精度无损；
               - >-
                 *通算重叠*：实现 DPA+ETP 场景 Prefill 计算/通信 Dual-Batch Overlap 并修复多个 DBO 正确性问题，单层提速 #n[9.25%]，Agentic 回放吞吐提升 #n[6.97%]。
+          - tag: Perf
+            text: >-
+              *负责 DeepSeek-V4.1-Flash 在 MI355X 上的性能优化*：面向 DEP8 + DSpark 投机解码部署，围绕 Decode 关键路径做多流并行、自研 Kernel、动态 EPLB 与草稿模型优化：
+            details:
+              - >-
+                *多流并行*：按层类型实现 CSA2 多流并行，Conc=1 TTFT 降低 #n[32.2%]；
+              - >-
+                *Kernel 与算子融合*：基于 FlyDSL 自研 Batched MXFP8 GEMM 融合输出 Kernel #gh("Inferact/amd-kernels#7")，单 Kernel 提速 #n[9.7%–21.4%] 且结果 Bit-exact；将 MXFP8 输入量化融合进上游 Kernel，省去 3 次独立 Launch；
+              - >-
+                *动态 EPLB*：为 AITER MegaMoE 支持动态专家负载均衡 #gh("vllm-project/vllm#70258")，DEP8 c512 下 P90 交互速率提升 #n[5.2%–6.4%]、单卡吞吐提升 #n[4.6%]；
+              - >-
+                *DSpark 草稿模型优化*：基于 FlyDSL 自研 128 专家 Top-3 融合 EP8 MoE Kernel #gh("Inferact/amd-kernels#32")，相比 AITER MegaMoEV2 提速 #n[1.32–2.94×]；并将草稿模型的 mHC post-mix、SWA Decode 元数据构建与上下文 KV 计算分别改为融合算子、1–2 次 Launch 与单次堆叠 GEMM。四项合计草稿模型单步耗时降低 #n[28.1%]，AgentX c512 单卡吞吐提升 #n[1.6%]。
           - tag: KV Cache
             text: >-
               *MORI-UMBP KV Cache 卸载全链路落地*：为 DeepSeek-V4-Pro / V4.1-Flash 实现 UMBP Standalone 模式（仅存压缩 KV、SWA 有界重放重建、TP 去重、兼容 DSpark MTP）。V4-Pro AgentX 输出吞吐提升 #n[14.4%]、TTFT P90 降低 #n[31.7%]；V4.1-Flash 在 KV 超出显存时吞吐提升 #n[46%]、TTFT P90 降低 #n[79%]，#n[93%] Prompt Token 从池中恢复且精度不变；并将配置落地到 SemiAnalysis InferenceX 公开 Benchmark #gh("SemiAnalysisAI/InferenceX#5036") 与 vLLM Recipes #gh("vllm-project/recipes#1254")。
-          - tag: Kernel
-            text: >-
-              *DeepSeek-V4.1-Flash 新特性*：基于 FlyDSL 自研 Batched MXFP8 GEMM 融合输出 Kernel，单 Kernel 提速 #n[9.7%–21.4%] 且结果 Bit-exact；将 MXFP8 输入量化融合进上游 Kernel，省去 3 次独立 Launch；为 AITER MegaMoE 支持动态 EPLB，DEP8 c512 下 P90 交互速率提升 #n[5.2%–6.4%]、单卡吞吐提升 #n[4.6%]。
           - tag: Infra
             text: >-
               *AMD-Kernels 接入 vLLM*：作为 Inferact AMD-Kernels Maintainer，设计并合入 vLLM 与 amd-kernels 的模型无关接入层 #gh("vllm-project/vllm#69415")（路由声明、前置条件检查、按路由开关与回退），首个落地 DeepSeek-V4.1-Flash DEP8 的 #n[21] 条 FlyDSL Kernel 路由，GSM8K、GPQA-Diamond 精度与原路径持平；并统一 amd-kernels 各 Kernel 家族的接入规范 #gh("Inferact/amd-kernels#18")，降低新模型接入成本。
-          - tag: Perf
-            text: >-
-              *DeepSeek-V4.1-Flash DSpark 草稿模型优化*：基于 FlyDSL 自研 128 专家 Top-3 融合 EP8 MoE Kernel #gh("Inferact/amd-kernels#32")，相比 AITER MegaMoEV2 提速 #n[1.32–2.94×]；并将草稿模型的 mHC post-mix、SWA Decode 元数据构建与上下文 KV 计算分别改为融合算子、1–2 次 Launch 与单次堆叠 GEMM。四项合计草稿模型单步耗时降低 #n[28.1%]，AgentX c512 单卡吞吐提升 #n[1.6%]。
           - tag: Stability
             text: >-
               通过运行时插桩定位 DeepSeek-V4 高并发下偶发 GPU Memory Fault 的根因（AITER Paged-MQA 输出 NaN/Inf 致 Top-k 越界），先在 vLLM 侧止血、再推动 AITER 上游修复并移除临时防护；二分定位 main 分支 GSM8K 跌至 0 的精度崩溃，恢复至 #n[0.954]。
+          # Review 数字绑定 data/github/stats.json（窗口与筛选见 meta.github_stats），每次拉取后自动更新。
           - tag: Community
             text: >-
-              作为 *vLLM Maintainer* 及 Multimodal / Encoder CUDA Graph 模块 *CODEOWNER*，5 个月内 Review #n[189] 个 PR，其中 AMD/ROCm 相关 #n[148] 个（覆盖 56 位作者，已合入 138 个），保障关键 PR 快速、高质量合入，并与 Inferact 合作推动社区与 AMD 硬件后端协同演进。
+              作为 *vLLM Maintainer* 及 Multimodal / Encoder CUDA Graph 模块 *CODEOWNER*，入职以来 Review #n[#stat("reviews_window.prs")] 个 PR，其中 AMD/ROCm 相关 #n[#stat("reviews_window.focus.prs")] 个（覆盖 #stat("reviews_window.focus.authors") 位作者，已合入 #stat("reviews_window.focus.merged") 个），保障关键 PR 快速、高质量合入，并与 Inferact 合作推动社区与 AMD 硬件后端协同演进。
 
   - org: 华为
     team: 昇腾计算

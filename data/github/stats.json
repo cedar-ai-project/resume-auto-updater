@@ -1,0 +1,50 @@
+{
+ "generated_at": "2026-12-07T03:18:29",
+ "user": "shen-shanshan",
+ "merged_prs": {
+  "total": 202,
+  "by_org": {
+   "vllm-project": 184,
+   "cosdt": 7,
+   "Inferact": 4,
+   "2noise": 2,
+   "ggml-org": 1,
+   "Ascend": 1,
+   "ray-project": 1,
+   "SemiAnalysisAI": 1,
+   "opensourceways": 1
+  },
+  "by_repo": {
+   "vllm-project/vllm-ascend": 111,
+   "vllm-project/vllm": 72,
+   "cosdt/vllm-ascend": 7,
+   "Inferact/amd-kernels": 4,
+   "2noise/ChatTTS": 2,
+   "ggml-org/llama.cpp": 1,
+   "Ascend/docs": 1,
+   "ray-project/ray": 1,
+   "vllm-project/recipes": 1,
+   "SemiAnalysisAI/InferenceX": 1,
+   "opensourceways/agent-skills": 1
+  }
+ },
+ "reviews": {
+  "prs_reviewed": 230,
+  "prs_reviewed_merged": 201,
+  "distinct_authors": 106
+ },
+ "reviews_window": {
+  "since": "2026-07-01",
+  "prs": 196,
+  "merged": 177,
+  "authors": 81,
+  "submissions": 256,
+  "focus": {
+   "label": "AMD/ROCm",
+   "prs": 160,
+   "merged": 150,
+   "authors": 63,
+   "submissions": 203
+  }
+ }
+}
