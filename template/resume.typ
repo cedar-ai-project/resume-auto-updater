@@ -31,6 +31,7 @@
   ink: black,
   muted: gray.darken(20%),
   rule: black,
+  separator: luma(205),                          // light gray rule between projects
   accent-soft: color.mix((base, 8%), (white, 92%)),
 )
 #let mono = "IBM Plex Mono"
@@ -316,8 +317,13 @@
 // Title row like the timeline rows: org • team on the left, project name centered, dates right.
 // Then background and work as › items.
 #let project(e, p, first: false) = {
-  // Default block spacing + top padding: text frames end at the last baseline.
-  block(inset: (top: if first { 0pt } else { sp(0.7em) }), below: P.leading, sticky: true, grid(
+  // Between projects: a light gray rule (lighter than section rules). Text frames end at the
+  // last baseline, so the rule keeps the default block spacing above plus a little padding,
+  // and the title gets the same gap below the rule.
+  if not first {
+    block(inset: (top: sp(0.25em)), sticky: true, line(length: 100%, stroke: 0.5pt + theme.separator))
+  }
+  block(inset: (top: if first { 0pt } else { sp(0.1em) }), below: P.leading, sticky: true, grid(
     columns: (1fr, auto, 1fr),
     column-gutter: 1em,
     align: (left + bottom, center + bottom, right + bottom),

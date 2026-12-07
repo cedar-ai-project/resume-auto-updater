@@ -92,6 +92,7 @@ experience:
             text: >-
               *AMD-Kernels 接入 vLLM*：作为 Inferact AMD-Kernels Maintainer，设计并合入 vLLM 与 amd-kernels 的模型无关接入层 #gh("vllm-project/vllm#69415")（路由声明、前置条件检查、按路由开关与回退），首个落地 DeepSeek-V4.1-Flash DEP8 的 #n[21] 条 FlyDSL Kernel 路由，GSM8K、GPQA-Diamond 精度与原路径持平；并统一 amd-kernels 各 Kernel 家族的接入规范 #gh("Inferact/amd-kernels#18")，降低新模型接入成本。
           - tag: Stability
+            hidden: true
             text: >-
               通过运行时插桩定位 DeepSeek-V4 高并发下偶发 GPU Memory Fault 的根因（AITER Paged-MQA 输出 NaN/Inf 致 Top-k 越界），先在 vLLM 侧止血、再推动 AITER 上游修复并移除临时防护；二分定位 main 分支 GSM8K 跌至 0 的精度崩溃，恢复至 #n[0.954]。
           # Review 数字绑定 data/github/stats.json（窗口与筛选见 meta.github_stats），每次拉取后自动更新。
